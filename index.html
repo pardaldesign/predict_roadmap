@@ -2613,9 +2613,11 @@ try{
   Object.keys(oldFT).forEach(k=>{ planVal[k]=planVal[k]||{}; if(!('ft' in planVal[k])) planVal[k].ft=oldFT[k]?'Да':''; });
   Object.keys(oldDS).forEach(k=>{ planVal[k]=planVal[k]||{}; if(!('ds' in planVal[k])) planVal[k].ds=oldDS[k]; });
 }catch(e){}
-let planCustom=[], planFocus=null, planEditC=null;
+let planCustom=[], planFocus=null, planEditC=null, planDel={};
 try{ planCustom=JSON.parse(localStorage.getItem('loadplanner.hbccustom')||'[]')||[]; }catch(e){}
 planCustom.forEach(c=>HBC_PLAN.push(c));
+try{ planDel=JSON.parse(localStorage.getItem('loadplanner.hbcdel')||'{}')||{}; }catch(e){}
+for(let i=HBC_PLAN.length-1;i>=0;i--){ if(planDel[HBC_PLAN[i].id||HBC_PLAN[i].keys.join('+')]) HBC_PLAN.splice(i,1); }
 const planKey=x=>x.id||x.keys.join('+');
 const HBC_TEAMDIR={}; HBC_PLAN.forEach(x=>{ if(!(x.team in HBC_TEAMDIR)) HBC_TEAMDIR[x.team]=x.dir; });
 let planLayout={order:[],team:{}};
@@ -2627,7 +2629,7 @@ if(planLayout.order.length){
   HBC_PLAN.splice(0,HBC_PLAN.length,...sorted);
 }
 const dmIso=x=>x?x.slice(8,10)+'.'+x.slice(5,7):'';
-const planSave=()=>{ try{ planLayout={order:HBC_PLAN.map(planKey),team:Object.fromEntries(HBC_PLAN.map(x=>[planKey(x),x.team]))}; localStorage.setItem('loadplanner.hbclayout',JSON.stringify(planLayout)); localStorage.setItem('loadplanner.hbcval',JSON.stringify(planVal)); localStorage.setItem('loadplanner.hbcopts',JSON.stringify(planOpts)); localStorage.setItem('loadplanner.hbchid',JSON.stringify(planHid)); localStorage.setItem('loadplanner.hbccustom',JSON.stringify(planCustom)); }catch(e){} };
+const planSave=()=>{ try{ planLayout={order:HBC_PLAN.map(planKey),team:Object.fromEntries(HBC_PLAN.map(x=>[planKey(x),x.team]))}; localStorage.setItem('loadplanner.hbclayout',JSON.stringify(planLayout)); localStorage.setItem('loadplanner.hbcval',JSON.stringify(planVal)); localStorage.setItem('loadplanner.hbcopts',JSON.stringify(planOpts)); localStorage.setItem('loadplanner.hbchid',JSON.stringify(planHid)); localStorage.setItem('loadplanner.hbccustom',JSON.stringify(planCustom)); localStorage.setItem('loadplanner.hbcdel',JSON.stringify(planDel)); }catch(e){} };
 const planOptsOf=c=>[...PLAN_COLS[c],...(planOpts[c]||[]).filter(v=>!PLAN_COLS[c].includes(v))];
 function planGet(x,c){
   const v=planVal[planKey(x)]; if(v&&c in v) return v[c];
@@ -2672,7 +2674,7 @@ function renderPlan(){
           <td>${esc(x.name)}</td>`;
         body+=`<td class="dsc">${planSel(x,'prio')}</td><td class="dsc">${planSel(x,'stat')}</td><td class="dsc">${planSel(x,'ds')}</td>
           <td class="dsc"><input type="date" data-pd="${esc(planKey(x))}" value="${planGet(x,'date')}"></td><td class="dsc">${planSel(x,'ft')}</td>
-          <td class="eyec">${x.custom?`<button type="button" class="eye" data-delc="${esc(x.id)}" title="Удалить инициативу">×</button>`:''}<button type="button" class="eye" data-hid="${esc(planKey(x))}" title="Скрыть инициативу"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S4 3.5 8 3.5c1 0 1.9.3 2.7.7M14.5 8S12 12.5 8 12.5c-1 0-1.9-.3-2.7-.7"/><path d="M2 2l12 12"/></svg></button></td></tr>`;
+          <td class="eyec"><button type="button" class="eye" data-delc="${esc(planKey(x))}" title="Удалить инициативу">×</button><button type="button" class="eye" data-hid="${esc(planKey(x))}" title="Скрыть инициативу"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S4 3.5 8 3.5c1 0 1.9.3 2.7.7M14.5 8S12 12.5 8 12.5c-1 0-1.9-.3-2.7-.7"/><path d="M2 2l12 12"/></svg></button></td></tr>`;
       });
     });
   });
@@ -2694,7 +2696,18 @@ document.addEventListener('click',e=>{
   const ce=e.target.closest('td[data-cedit]');
   if(ce){ planEditC=ce.dataset.cedit; planFocus={id:planEditC,f:ce.dataset.f}; renderPlan(); return; }
   const d=e.target.closest('button[data-delc]');
-  if(d){ const id=d.dataset.delc; HBC_PLAN.splice(HBC_PLAN.findIndex(x=>x.id===id),1); planCustom=planCustom.filter(x=>x.id!==id); delete planVal[id]; delete planHid[id]; planSave(); renderPlan(); }
+  if(d){
+    const k=d.dataset.delc, idx=HBC_PLAN.findIndex(x=>planKey(x)===k); if(idx<0) return;
+    const it=HBC_PLAN[idx], val=planVal[k], hid=planHid[k], wasCustom=!!it.custom;
+    HBC_PLAN.splice(idx,1);
+    if(wasCustom) planCustom=planCustom.filter(x=>planKey(x)!==k); else planDel[k]=true;
+    delete planVal[k]; delete planHid[k]; planSave(); renderPlan();
+    toast(`Инициатива «${it.name||it.keys[0]||'без названия'}» удалена`,false,()=>{
+      HBC_PLAN.splice(Math.min(idx,HBC_PLAN.length),0,it);
+      if(wasCustom) planCustom.push(it); else delete planDel[k];
+      if(val) planVal[k]=val; if(hid) planHid[k]=hid; planSave(); renderPlan();
+    });
+  }
 });
 let planDrag=null;
 const planClr=()=>document.querySelectorAll('#planView .dropb,#planView .dropa,#planView .dropt').forEach(r=>r.classList.remove('dropb','dropa','dropt'));
