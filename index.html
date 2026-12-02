@@ -2617,8 +2617,10 @@ let planCustom=[], planFocus=null, planEditC=null, planDel={};
 try{ planCustom=JSON.parse(localStorage.getItem('loadplanner.hbccustom')||'[]')||[]; }catch(e){}
 planCustom.forEach(c=>HBC_PLAN.push(c));
 try{ planDel=JSON.parse(localStorage.getItem('loadplanner.hbcdel')||'{}')||{}; }catch(e){}
-for(let i=HBC_PLAN.length-1;i>=0;i--){ if(planDel[HBC_PLAN[i].id||HBC_PLAN[i].keys.join('+')]) HBC_PLAN.splice(i,1); }
-const planKey=x=>x.id||x.keys.join('+');
+for(let i=HBC_PLAN.length-1;i>=0;i--){ if(planDel[HBC_PLAN[i].id||HBC_PLAN[i]._k||HBC_PLAN[i].keys.join('+')]) HBC_PLAN.splice(i,1); }
+const planKey=x=>x.id||x._k||x.keys.join('+');
+HBC_PLAN.forEach(x=>{ if(!x.custom&&!x._k) x._k=x.keys.join('+'); });
+HBC_PLAN.forEach(x=>{ if(x.custom) return; const v=planVal[x._k]; if(!v) return; if(typeof v.name==='string'&&v.name) x.name=v.name; if(Array.isArray(v.keys)) x.keys=v.keys; });
 const HBC_TEAMDIR={}; HBC_PLAN.forEach(x=>{ if(!(x.team in HBC_TEAMDIR)) HBC_TEAMDIR[x.team]=x.dir; });
 let planLayout={order:[],team:{}};
 try{ planLayout=JSON.parse(localStorage.getItem('loadplanner.hbclayout')||'null')||planLayout; }catch(e){}
@@ -2663,15 +2665,14 @@ function renderPlan(){
       const nh=all.filter(x=>x.team===team&&planHid[planKey(x)]).length;
       body+=`<tr class="pteam" data-tk="${esc(team)}"><td colspan="9"><span class="ptn">${esc(team)} <span class="chip">${ds.filter(x=>x.team===team).length}</span></span><button type="button" class="pun padd" data-addteam="${esc(team)}">+ Инициатива</button>${nh?`<button type="button" class="pun" data-unteam="${esc(team)}">Показать скрытые · ${nh}</button>`:''}</td></tr>`;
       ds.filter(x=>x.team===team).forEach(x=>{
-        const editing=x.custom&&(planEditC===x.id||!x.name);
+        const k0=planKey(x), editing=planEditC===k0||(x.custom&&!x.name);
+        const grip=`<td class="gripc"><span class="grip" draggable="true" data-drag="${esc(k0)}" title="Перетащить">⋮⋮</span></td>`;
+        const links=x.keys.filter(Boolean).map(c=>`<a href="https://jira.cian.tech/browse/${esc(c)}" target="_blank" rel="noopener" title="Открыть в Jira">${esc(c)}</a>`).join(', ');
         body+=editing
-          ?`<tr class="crow" data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1 ced"><input class="pin" data-cf="key" data-k="${esc(x.id)}" value="${esc(x.keys[0]||'')}" placeholder="№ цели"></td>
-          <td class="ced"><input class="pin" data-cf="name" data-k="${esc(x.id)}" value="${esc(x.name)}" placeholder="Название инициативы"></td>`
-          :x.custom
-          ?`<tr class="crow done" data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1 cedit" data-cedit="${esc(x.id)}" data-f="key" title="Нажмите, чтобы изменить">${esc(x.keys[0]||'')}</td>
-          <td class="cedit" data-cedit="${esc(x.id)}" data-f="name" title="Нажмите, чтобы изменить">${esc(x.name)}</td>`
-          :`<tr data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1">${x.keys.map(c=>`<a href="https://jira.cian.tech/browse/${c}" target="_blank" rel="noopener">${c}</a>`).join(', ')}</td>
-          <td>${esc(x.name)}</td>`;
+          ?`<tr class="crow" data-rk="${esc(k0)}">${grip}<td class="pk1 ced"><input class="pin" data-cf="key" data-k="${esc(k0)}" value="${esc(x.keys.filter(Boolean).join(', '))}" placeholder="№ цели"></td>
+          <td class="ced"><input class="pin" data-cf="name" data-k="${esc(k0)}" value="${esc(x.name)}" placeholder="Название инициативы"></td>`
+          :`<tr data-rk="${esc(k0)}">${grip}<td class="pk1 cedit" data-cedit="${esc(k0)}" data-f="key" title="Нажмите, чтобы изменить">${links}</td>
+          <td class="cedit" data-cedit="${esc(k0)}" data-f="name" title="Нажмите, чтобы изменить">${esc(x.name)}</td>`;
         body+=`<td class="dsc">${planSel(x,'prio')}</td><td class="dsc">${planSel(x,'stat')}</td><td class="dsc">${planSel(x,'ds')}</td>
           <td class="dsc"><input type="date" data-pd="${esc(planKey(x))}" value="${planGet(x,'date')}"></td><td class="dsc">${planSel(x,'ft')}</td>
           <td class="eyec"><button type="button" class="eye" data-delc="${esc(planKey(x))}" title="Удалить инициативу">×</button><button type="button" class="eye" data-hid="${esc(planKey(x))}" title="Скрыть инициативу"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S4 3.5 8 3.5c1 0 1.9.3 2.7.7M14.5 8S12 12.5 8 12.5c-1 0-1.9-.3-2.7-.7"/><path d="M2 2l12 12"/></svg></button></td></tr>`;
@@ -2694,7 +2695,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('button[data-addteam]');
   if(a){ const team=a.dataset.addteam, ex=HBC_PLAN.find(x=>x.team===team); const it={id:'c'+Date.now().toString(36),custom:true,dir:ex?ex.dir:'B2B',team,name:'',keys:[''],prio:''}; HBC_PLAN.push(it); planCustom.push(it); planSave(); planFocus={id:it.id,f:'name'}; renderPlan(); return; }
   const ce=e.target.closest('td[data-cedit]');
-  if(ce){ planEditC=ce.dataset.cedit; planFocus={id:planEditC,f:ce.dataset.f}; renderPlan(); return; }
+  if(ce&&!e.target.closest('a')){ planEditC=ce.dataset.cedit; planFocus={id:planEditC,f:ce.dataset.f}; renderPlan(); return; }
   const d=e.target.closest('button[data-delc]');
   if(d){
     const k=d.dataset.delc, idx=HBC_PLAN.findIndex(x=>planKey(x)===k); if(idx<0) return;
@@ -2735,17 +2736,24 @@ document.addEventListener('drop',e=>{
 document.addEventListener('focusout',e=>{
   const i=e.target.closest&&e.target.closest('input.pin'); if(!i||view!=='plan') return; const row=i.closest('tr'), id=i.dataset.k;
   if(e.relatedTarget&&e.relatedTarget.matches&&e.relatedTarget.matches('input.pin')&&e.relatedTarget.closest('tr')===row) return;
-  setTimeout(()=>{ if(planEditC===id){ planEditC=null; renderPlan(); } else if(planEditC===null){ const it=HBC_PLAN.find(x=>x.id===id); if(it&&it.name&&view==='plan') renderPlan(); } },0);
+  setTimeout(()=>{ if(planEditC===id){ planEditC=null; renderPlan(); } else if(planEditC===null){ const it=HBC_PLAN.find(x=>planKey(x)===id); if(it&&it.name&&view==='plan') renderPlan(); } },0);
 });
 document.addEventListener('keydown',e=>{
   const i=e.target.closest&&e.target.closest('input.pin'); if(!i||view!=='plan') return;
   if(e.key==='Enter'||e.key==='Escape'){
-    e.preventDefault(); const it=HBC_PLAN.find(x=>x.id===i.dataset.k), row=i.closest('tr');
-    if(it&&e.key==='Enter'){ it.name=row.querySelector('input[data-cf=name]').value.trim(); it.keys=[row.querySelector('input[data-cf=key]').value.trim()]; planSave(); }
+    e.preventDefault(); const it=HBC_PLAN.find(x=>planKey(x)===i.dataset.k), row=i.closest('tr');
+    if(it&&e.key==='Enter') planSaveNames(it,row.querySelector('input[data-cf=name]').value,row.querySelector('input[data-cf=key]').value);
     planEditC=null; renderPlan();
   }
 });
-document.addEventListener('change',e=>{ const i=e.target.closest('input[data-cf]'); if(!i||view!=='plan') return; const it=HBC_PLAN.find(x=>x.id===i.dataset.k); if(!it) return; if(i.dataset.cf==='name') it.name=i.value.trim(); else it.keys=[i.value.trim()]; planSave(); });
+function planSaveNames(it,name,keysStr){      // сохранить название и номер(а) цели; ссылки проектов на инициативу переезжают
+  const old=planLabel(it), k=planKey(it);
+  it.name=name.trim(); it.keys=keysStr.split(/[,;]\s*/).map(v=>v.trim()).filter(Boolean); if(!it.keys.length) it.keys=[''];
+  if(!it.custom){ planVal[k]=planVal[k]||{}; planVal[k].name=it.name; planVal[k].keys=it.keys; }
+  const nw=planLabel(it); if(nw!==old){ const si=state.initiatives.find(v=>v.name===old); if(si&&!state.initiatives.some(v=>v.name===nw)) si.name=nw; }
+  planSave();
+}
+document.addEventListener('change',e=>{ const i=e.target.closest('input[data-cf]'); if(!i||view!=='plan') return; const it=HBC_PLAN.find(x=>planKey(x)===i.dataset.k); if(!it) return; const row=i.closest('tr'); planSaveNames(it,row.querySelector('input[data-cf=name]').value,row.querySelector('input[data-cf=key]').value); });
 document.addEventListener('click',e=>{ const h=e.target.closest('button[data-hid],button[data-unteam]'); if(h&&view==='plan'){ if(h.dataset.unteam) HBC_PLAN.filter(x=>x.team===h.dataset.unteam).forEach(x=>{ delete planHid[planKey(x)]; }); else planHid[h.dataset.hid]=true; planSave(); renderPlan(); } });
 document.addEventListener('change',e=>{
   const c=e.target.closest('select[data-pc]');
