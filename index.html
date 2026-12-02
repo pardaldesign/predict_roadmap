@@ -494,7 +494,7 @@ table.art small.ini{display:block;color:var(--muted);font-weight:400}
 .inbtn:hover,.inbtn:focus{border-color:var(--ink);outline:none;background:#fff}
 .inbtn.ph span{color:#a2a2a9}
 .inbtn i{font-style:normal;font-size:10px;color:var(--muted)}
-.initpanel{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:10;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(20,28,45,.22);padding:6px;max-height:250px;overflow:auto;font-size:13px}
+.initpanel{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:10;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(20,28,45,.22);padding:6px;max-height:320px;overflow:auto;font-size:13px}
 .initpanel[hidden]{display:none}
 .initpanel .ir{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:7px;cursor:pointer}
 .initpanel .ir:hover{background:#f0f0f2}
@@ -694,9 +694,68 @@ table.pt .lgd i.n{background:var(--ink)}
 .adz-h .adz-kpis>div{display:flex;align-items:baseline;gap:5px}
 .adz-h .adz-kpis label{display:inline;margin:0;font-size:9.5px}
 .adz-h .adz-kpis b{font-size:15px}
-.cmap{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0}.cmap label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.cmap select{width:100%}.cmap.tgt{grid-template-columns:2fr 1fr 1fr}.cmap input{margin-top:4px}.cmap input[hidden]{display:none}.cmap[hidden],.cmap label[hidden]{display:none}
+.cmap{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0}.cmap label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.cmap select{width:100%}.csvtabs{display:inline-flex;margin:10px 0 6px}.cmap.pg3{grid-template-columns:1fr 1fr 1fr;margin:10px 0 0}.cmap.pg3.g2{grid-template-columns:1fr 1.7fr 1fr}.prange{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;border:1px solid var(--line);border-radius:7px;padding:0 14px;background:#fff;color:var(--ink);font:13px 'Manrope',sans-serif;text-align:left;cursor:pointer}.prange:focus,.prange.open{outline:none;border-color:var(--ink)}.prange.dis{opacity:.55;pointer-events:none}.prange svg{flex:none;color:var(--muted)}.prange .ph{color:var(--muted)}
+.cmap.g2{margin:8px 0 0}.cmap.pg3.g2.x{grid-template-columns:1fr 1.7fr 1fr 30px}.gdel{align-self:end;height:36px;width:30px;border:none;background:none;border-radius:8px;color:var(--muted);font-size:17px;padding:0}.gdel:hover{background:#ececef;color:var(--ink)}.linkadd{display:block;border:none;background:none;padding:8px 0 2px;color:var(--ink);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}.linkadd:hover{opacity:.7}
+.pdcal{position:fixed;z-index:10;width:290px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,28,45,.2);padding:12px;color:var(--ink)}
+.pdcal[hidden]{display:none}
+.pdcal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:14px}
+.pdcal .ch button{width:28px;height:28px;border:none;background:none;border-radius:50%;font-size:15px;padding:0}
+.pdcal .ch button:hover{background:#ececef}
+.pdcal .cw,.pdcal .cgd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.pdcal .cw{color:var(--muted);font-size:11.5px;padding-bottom:4px}
+.pdcal .cgd{row-gap:2px}
+.pdcal .cgd button{height:34px;border:none;background:none;border-radius:0;padding:0;font:500 13px 'Manrope',sans-serif;color:var(--ink)}
+.pdcal .cgd button.we{color:#a2a2a9}
+.pdcal .cgd button.o{color:#c9c9ce}
+.pdcal .cgd button:hover{background:#ececef;border-radius:17px}
+.pdcal .cgd button.in{background:#efeff1;border-radius:0}
+.pdcal .cgd button.st,.pdcal .cgd button.en{background:var(--ink);color:#fff;border-radius:17px}
+.pdcal .cf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted);font-size:12px}
+.pdcal .cf button{border:none;background:none;color:var(--ink);font-weight:600;padding:4px 6px;border-radius:6px}
+.pdcal .cf button:hover{background:#ececef}.cmap select:disabled{opacity:.55}.cmap.tgt{grid-template-columns:2fr 1fr 1fr}.cmap input{margin-top:4px}.cmap input[hidden]{display:none}.cmap[hidden],.cmap label[hidden]{display:none}
 .cmap select{-webkit-appearance:none;appearance:none;height:36px;padding:0 14px;padding-right:36px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2385858c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .cmap select.ph{color:var(--muted)}
+.psrc{color:var(--muted);font-size:12.5px;line-height:1.5;margin:-6px 0 14px;max-width:820px}
+.pkpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.pk{background:#f6f6f7;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.pk b{font:600 26px 'Manrope',sans-serif;letter-spacing:-.03em}.pk span{color:var(--muted);font-size:12px}
+.pquick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pquick button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:13px;color:var(--ink)}.pquick button span{font:500 11.5px var(--mono);color:var(--muted);background:#ececef;border-radius:9px;padding:1px 7px}.pquick button:hover{background:#f6f6f7}.pquick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.pquick button.on span{background:rgba(255,255,255,.2);color:#fff}
+.pbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.psub{margin:22px 0 10px;font:700 17px 'Manrope',sans-serif;letter-spacing:-.02em}
+.pcal{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.pcol{flex:0 0 190px;background:#f6f6f7;border-radius:12px;padding:10px}.pcol h4{margin:0 0 8px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pev{position:relative;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px 7px 16px;margin-bottom:6px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.35}
+.pev i{position:absolute;left:7px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gc)}.pev small{color:var(--muted);font-size:11px}
+table.art.hbc td{vertical-align:top}table.art.hbc td small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:3px;max-width:260px}
+table.art.hbc .pdir td{background:var(--ink);color:#fff;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px}
+table.art.hbc .pteam td{background:#f6f6f7;font-weight:700;padding:8px 12px}
+.gchip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:12px;border:1px solid var(--gc);color:var(--gc);font:600 11.5px 'Manrope',sans-serif;white-space:nowrap}.gchip b{font:600 11.5px var(--mono);color:var(--ink)}
+.pp{display:inline-block;padding:2px 9px;border-radius:10px;font:600 11.5px var(--mono);background:#ececef;color:var(--muted)}.pp.p0{background:rgba(224,57,62,.14);color:var(--red)}.pp.p1{background:rgba(224,150,40,.18);color:#9a5d00}
+.lad{display:inline-flex;align-items:flex-start;gap:0}.lad i{position:relative;width:34px;height:14px;display:block}
+.lad i::before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;background:#e3e3e8}
+.lad i::after{content:'';position:absolute;left:11px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #d0d0d5;box-sizing:border-box}
+.lad i.d::after{background:var(--gc);border-color:var(--gc)}.lad i.j::after{border-color:var(--gc);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 22%,transparent)}
+.lad i.d.j::after{background:var(--gc)}
+.lad em{position:absolute;left:0;right:0;top:16px;text-align:center;font:500 10px var(--mono);font-style:normal;color:var(--muted)}
+.ft{text-align:center}.ftl input{position:absolute;opacity:0}.ftl span{display:inline-block;width:34px;height:20px;border-radius:12px;background:#d9d9de;position:relative;cursor:pointer;transition:.15s}.ftl span::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.ftl input:checked+span{background:var(--ink)}.ftl input:checked+span::after{left:16px}
+.pback{display:flex;flex-direction:column;gap:8px}.pb{background:#f6f6f7;border-radius:10px;padding:10px 12px}.pb small{display:block;color:var(--muted);margin-top:3px}.pb a{color:var(--muted);font-size:12px}
+@media(max-width:900px){.pkpi{grid-template-columns:repeat(3,1fr)}}
+table.art.hbc{border-collapse:collapse;width:100%;font-size:13.5px}
+table.art.hbc th{background:#c4c4c4;color:#000;font:700 14px 'Manrope',sans-serif;text-transform:none;letter-spacing:0;text-align:left;padding:8px 10px;border:1px solid #b5b5b5}
+table.art.hbc td{border:1px solid #d6d6d6;padding:7px 10px;vertical-align:middle;background:#fff;color:#000}
+table.art.hbc td.pk1 a{color:#000;text-decoration:none}table.art.hbc td.pk1 a:hover{text-decoration:underline}
+table.art.hbc td.ftc{cursor:pointer;text-align:left;min-width:80px}table.art.hbc td.ftc:hover{background:#f1f1f3}
+table.art.hbc .pdir td{background:var(--ink);color:#fff;border-color:var(--ink);font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}table.art.hbc .pteam td{background:#f1f1f3;font-weight:700}
+table.art.hbc td.dsc{padding:3px 6px;min-width:120px}.grip{display:inline-block;cursor:grab;color:#a2a2a9;user-select:none;font-size:13px;letter-spacing:-2px;padding:2px 4px;line-height:1}.grip:hover{color:var(--ink)}.grip:active{cursor:grabbing}
+table.art.hbc td.gripc,table.art.hbc th.gripc{width:26px;padding:0 2px;text-align:center}
+table.art.hbc tr.dragging td{opacity:.35}
+table.art.hbc tr.dropb td{box-shadow:inset 0 2px 0 var(--ink)}table.art.hbc tr.dropa td{box-shadow:inset 0 -2px 0 var(--ink)}table.art.hbc tr.dropt td{box-shadow:inset 0 -2px 0 var(--ink);background:#ececef}
+.initpanel .isec{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 10px 4px}.initpanel .ihd{font-weight:700;font-size:12.5px;padding:8px 10px 3px;color:var(--ink);border-top:1px solid var(--line2);margin-top:4px}.initpanel .ihd:first-of-type{border-top:none}
+.pl .acts{gap:1px}.pl .acts button{height:28px}
+table.art.hbc td.cedit{cursor:text}table.art.hbc td.cedit:hover{background:#f6f6f7}table.art.hbc td.ced{padding:7px 10px}table.art.hbc td.ced input.pin{display:block;width:100%;height:auto;border:none;border-radius:0;background:transparent;padding:0;margin:0;font:inherit;color:inherit;outline:none;box-shadow:none}table.art.hbc td.ced input.pin::placeholder{color:#b5b5bc}table.art.hbc td.ced:focus-within{background:#f6f6f7}table.art.hbc td.pk1.ced{min-width:100px}.pun.padd{margin-left:8px}table.art.hbc td.dsc select,table.art.hbc td.dsc input{width:100%;height:30px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);padding:0 4px;font:inherit}table.art.hbc td.dsc select:hover,table.art.hbc td.dsc input:hover{border-color:var(--line);background:#fff}table.art.hbc td.dsc select.ph{color:#b5b5bc}table.art.hbc td.dsc input.pnew{border-color:var(--ink);background:#fff}table.art.hbc td.dsc input[type=date]{min-width:128px}.eye{width:30px;height:28px;border:none;background:none;border-radius:7px;color:var(--muted);padding:0;display:inline-flex;align-items:center;justify-content:center}.eye:hover{background:#ececef;color:var(--ink)}
+table.art.hbc td.eyec{padding:3px 4px;text-align:center;width:44px;white-space:nowrap}
+.ptn{font-weight:700}.pun{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font:600 12.5px 'Manrope',sans-serif;color:var(--ink)}.pun:hover{background:#ececef}table.art.hbc .pteam td{padding-top:6px;padding-bottom:6px}
+.phid{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafafa}.phid summary{cursor:pointer;font-weight:600}.phid summary span{font:500 11.5px var(--mono);color:var(--muted);background:#ececef;border-radius:9px;padding:1px 7px;margin-left:6px}.phr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line2);margin-top:8px;color:var(--muted)}.phr:first-of-type{margin-top:10px}.phr b{color:var(--ink);font-weight:600}.phr small{margin-left:4px}.phr button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font-weight:600;font-size:12.5px}
+table.art.hbc td:nth-child(1){white-space:nowrap}table.art.hbc td:nth-child(5){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -723,6 +782,7 @@ table.pt .lgd i.n{background:var(--ink)}
     <div id="ganttScroll"><div class="gwrap" id="gantt"></div></div>
   </section>
   <section id="analytics" class="an" style="display:none"></section>
+  <section id="planView" class="an" style="display:none"></section>
 </main>
 
 <dialog id="groupDlg" style="width:min(360px,94vw)">
@@ -733,13 +793,22 @@ table.pt .lgd i.n{background:var(--ink)}
 <dialog id="projDlg" style="width:min(560px,94vw)">
   <h3>Проект</h3>
   <label class="fl">Название<input id="pdName" placeholder="Название проекта"></label>
+  <div class="cmap pg3">
+    <label>Направление<select id="pdDir"></select></label>
+    <label>Команда<select id="pdTeam"></select></label>
+    <label>Дизайнер<select id="pdDes"></select></label>
+  </div>
   <div class="fl">Инициатива<div class="inb"><button type="button" id="pdInitBtn" class="inbtn"><span id="pdInitTxt"></span><i>▾</i></button><div id="initPanel" class="initpanel" hidden></div></div></div>
   <label class="fl">Описание<textarea id="pdDesc" rows="5" placeholder="Контекст, договорённости, ссылки…"></textarea></label>
+  <div id="pdBlocks"></div>
+  <button type="button" class="linkadd" id="pdAddGate">+ Добавить гейт</button>
+  <div class="pdcal" id="pdCal" hidden></div>
   <label class="fl">Комментарий<textarea id="pdCom" rows="3" placeholder="Рабочий комментарий: статус, риски, что дальше…"></textarea></label>
   <div class="dlgact"><button id="pdCancel">Отмена</button><button id="pdSave" class="primary">Сохранить</button></div>
 </dialog>
 <dialog id="csvDlg">
-  <h3>Импорт проектов из CSV</h3>
+  <h3>Импорт из CSV</h3>
+  <div class="vsw csvtabs"><button type="button" class="on" data-ct="design">Проекты дизайна</button><button type="button" data-ct="prod">Инициативы продукта</button></div>
   <div class="frow"><input type="file" id="csvFile" accept=".csv,.tsv,.txt"><span style="color:var(--muted)">затем укажите, из каких столбцов брать данные</span></div>
   <textarea id="csvText" hidden></textarea>
   <div class="cmap tgt" id="csvTgt" hidden>
@@ -756,6 +825,15 @@ table.pt .lgd i.n{background:var(--ink)}
     <label>Дизайнер<select id="mDes"></select></label>
     <label id="mEstL"><span id="mEstT">Оценка, дни</span><select id="mEst"></select></label>
     <label id="mEst2L">до столбца<select id="mEst2"></select></label>
+  </div>
+  <div class="cmap" id="csvMapP" hidden>
+    <label>№ цели<select id="pKey"></select></label>
+    <label>Название цели<select id="pName"></select></label>
+    <label>Команда<select id="pTeam"></select></label>
+    <label>Приоритет<select id="pPrio"></select></label>
+    <label>Статус<select id="pStat"></select></label>
+    <label>Gate date<select id="pDate"></select></label>
+    <label>Fast track<select id="pFt"></select></label>
   </div>
   <div class="prev" id="csvPrev"></div>
   <div class="dlgact"><button id="csvCancel">Отмена</button><button id="csvGo" class="primary">Импортировать</button></div>
@@ -858,7 +936,7 @@ function migrate(st){
   allP.forEach(p=>{
     if(!p.weeks){ p.weeks={}; if(p.start!=null) for(let w=p.start; w<p.start+p.dur; w++){ const v=(p.over&&p.over[w]!=null)?p.over[w]:p.pct; if(v>0) p.weeks[w]=v; } p.last=p.pct||100; }
     delete p.start; delete p.dur; delete p.over; delete p.pct;
-    p.team=p.team||''; p.status=ST[p.status]?p.status:'id'; p.gates=Array.isArray(p.gates)?p.gates:[]; p.deadlines=Array.isArray(p.deadlines)?p.deadlines:(p.deadline?[p.deadline]:[]); p.deadline=dlPrimary(p); p.note=p.note||''; p.initiative=p.initiative||''; p.comment=p.comment||''; p.parent=p.parent||''; p.subCollapsed=!!p.subCollapsed;
+    p.team=p.team||''; p.status=ST[p.status]?p.status:'id'; p.gates=Array.isArray(p.gates)?p.gates:[]; p.deadlines=Array.isArray(p.deadlines)?p.deadlines:(p.deadline?[p.deadline]:[]); p.deadline=dlPrimary(p); p.note=p.note||''; p.initiative=p.initiative||''; p.comment=p.comment||''; p.parent=p.parent||''; p.subCollapsed=!!p.subCollapsed; p.hidden=!!p.hidden;
   });
   Object.values(st.periods).forEach(pr=>{ const m=pr.meta; if(m) [m.base,m.last,m.final].forEach(sn=>{ if(sn) sn.projects.forEach(p=>{ if(!ST[p.status]) p.status='id'; }); }); });   // старый статус «Берем» -> Ideation
   bindProjects(st);
@@ -913,8 +991,9 @@ function syncSubs(){                                     // подзадача �
   const byId=Object.fromEntries(state.projects.map(x=>[x.id,x]));
   state.projects.forEach(x=>{ if(x.parent){ const par=byId[x.parent]; if(!par||par.parent) x.parent=''; else x.designer=par.designer; } });
 }
+const nHidD=d=>state.projects.filter(x=>x.hidden&&(d?x.designer===d.id:!dById(x.designer))).length;
 function rowsOf(pred){                                  // темы по порядку, под каждой её подзадачи (если не свёрнуты)
-  const out=[]; state.projects.filter(x=>!x.parent&&pred(x)).forEach(t=>{ out.push(t); if(!t.subCollapsed) kidsOf(t).forEach(c=>out.push(c)); });
+  const out=[]; state.projects.filter(x=>!x.parent&&pred(x)&&!x.hidden).forEach(t=>{ out.push(t); if(!t.subCollapsed) kidsOf(t).filter(c=>!c.hidden).forEach(c=>out.push(c)); });
   return out;
 }
 const allProjects = () => Object.values(state.periods).flatMap(x=>x.projects);
@@ -1039,7 +1118,7 @@ function renderPeriodBar(){
   $('#periodbar').innerHTML=`<div class="yr"><button data-a="yr" data-d="-1" title="Предыдущий год">‹</button><b>${y}</b><button data-a="yr" data-d="1" title="Следующий год">›</button></div>
     <div class="qseg">${[1,2,3,4].map(i=>`<button class="qbtn ${i===q?'on':''}" data-a="qtr" data-q="${i}">Q${i}${(y===cy&&i===cq)?'<i title="Текущий квартал"></i>':''}</button>`).join('')}</div>
     <button class="rangebtn ${(state.periods[keyOf(state.cur)]||{}).range?'on':''}" data-a="qrange" title="Задать даты старта и окончания квартала"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>${dm(Q_START)} – ${dmy4(Q_END)}</button>
-    <div class="vsw"><button class="${view==='roadmap'?'on':''}" data-a="view" data-v="roadmap">Роадмап</button><button class="${view==='capacity'?'on':''}" data-a="view" data-v="capacity">Капасити</button><button class="${view==='analytics'?'on':''}" data-a="view" data-v="analytics">Аналитика</button></div>
+    <div class="vsw"><button class="${view==='roadmap'?'on':''}" data-a="view" data-v="roadmap">Роадмап</button><button class="${view==='capacity'?'on':''}" data-a="view" data-v="capacity">Капасити</button><button class="${view==='plan'?'on':''}" data-a="view" data-v="plan">План</button><button class="${view==='analytics'?'on':''}" data-a="view" data-v="analytics">Аналитика</button></div>
     <span class="sp"></span>
     ${view==='roadmap'?`<span class="qchip ${meta.status}">${qLabel(keyOf(state.cur))} · ${stLabel(meta)}</span>
     ${meta.status==='planning'?'<button class="primary" data-a="qstart">Старт квартала</button>':meta.status==='active'?'<button data-a="qfinal">Завершить квартал</button>':''}`:''}`;
@@ -1050,7 +1129,7 @@ function goPeriod(c){
   closeSegPop();
   state.cur=c; setPeriod(c.y,c.q); render();
 }
-function render(){ syncSubs(); syncThemes(); renderPeriodBar(); renderTabs(); renderHero(); renderCap(); renderGantt(); applyView(); if(view==='analytics') renderAnalytics(); else autosize(); save(); }
+function render(){ syncSubs(); syncThemes(); renderPeriodBar(); renderTabs(); renderHero(); renderCap(); renderGantt(); applyView(); if(view==='analytics') renderAnalytics(); else if(view==='plan') renderPlan(); else autosize(); save(); }
 
 function renderCap(){
   const rows = tabDesigners().map(d=>{
@@ -1088,12 +1167,12 @@ function gatesHTML(p){
   gts.forEach(o=>{
     const x0=Math.max(0,gateX(o.g.from,false)), x1=Math.min(N*W,gateX(o.g.to,true));
     if(x1-x0<2) return;
-    h+=`<div class="gate" data-a="gate" data-gi="${o.i}" style="left:${x0}px;width:${x1-x0}px;bottom:${7+o.lane*(LH+2)}px;height:${LH}px;--gc:${GATE_COL[o.g.type]}" data-tip="${GATE_NAME[o.g.type]}: ${fmtIso(o.g.from)} – ${fmtIso(o.g.to)}"></div>`;
+    h+=`<div class="gate" data-a="gate" data-gi="${o.i}" style="left:${x0}px;width:${x1-x0}px;bottom:${7+o.lane*(LH+2)}px;height:${LH}px;--gc:${GATE_COL[o.g.type]}" data-tip="${GATE_NAME[o.g.type]}: ${fmtIso(o.g.from)} – ${fmtIso(o.g.to)}${o.g.decision?' · '+DEC_NAME[o.g.decision]:''}"></div>`;
   });
   return h;
 }
 function gpTip(p){
-  const g=(p.gates||[]).filter(x=>x.from&&x.to).map(x=>`${GATE_NAME[x.type]} ${fmtIso(x.from)}–${fmtIso(x.to)}`).join(', ');
+  const g=(p.gates||[]).filter(x=>x.from&&x.to).map(x=>`${GATE_NAME[x.type]} ${fmtIso(x.from)}–${fmtIso(x.to)}${x.decision?' · '+DEC_NAME[x.decision]:''}`).join(', ');
   const d=(p.deadlines||[]).filter(Boolean).map(x=>x.split('-').reverse().join('.')).join(', ');
   return [g?'Gates: '+g:'', d?'Deadlines: '+d:''].filter(Boolean).join('\n')||'Gates и дедлайны проекта';
 }
@@ -1143,7 +1222,7 @@ function projRow(p,over,tints){
           <div class="fld ro" title="Оценка с учётом фокус-фактора (считается автоматически)"><input readonly tabindex="-1" value="${c1}"><span>с ФФ</span></div>
           <div class="rest ${cls}" title="${restTip}">${restHTML}</div>
         </div></div>
-      <div class="acts"><button class="ghost" data-a="delp" title="Удалить проект">×</button><button class="ghost" data-a="clrw" title="Сбросить все недели проекта на таймлайне"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1"/><path d="M2.5 2.5v3h3"/></svg></button></div>
+      <div class="acts"><button class="ghost" data-a="delp" title="Удалить проект">×</button><button class="ghost" data-a="hidep" title="Скрыть проект"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S4 3.5 8 3.5c1 0 1.9.3 2.7.7M14.5 8S12 12.5 8 12.5c-1 0-1.9-.3-2.7-.7"/><path d="M2 2l12 12"/></svg></button><button class="ghost" data-a="clrw" title="Сбросить все недели проекта на таймлайне"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1"/><path d="M2.5 2.5v3h3"/></svg></button></div>
     </div></div>
     <div class="rgt" data-rgt>${cells}${bar}</div></div>`;
 }
@@ -1176,13 +1255,13 @@ function renderGantt(){
     }).join('');
     h+=`<div class="grow dh" data-did="${d.id}" data-drop="${d.id}"><div class="lft"><div><div class="nm2"><i class="ddot ${colorOf(d)==='#FFFFFF'?'wh':''}" style="background:${colorOf(d)}"></i>${esc(d.name)} <span class="sum">· ФФ ${Math.round(focusOf(d)*100)}%</span></div>
       <div class="sum fold-line"><button class="cbtn ${d.collapsed?'folded':''}" data-a="fold" title="${d.collapsed?'Развернуть проекты':'Свернуть проекты'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>доступно ${c.avail} дн · <span class="${c.rem<0?'neg':'pos'}">остаток ${c.rem<0?'−':''}${fmt(Math.abs(c.rem))}</span>${d.collapsed?` · ${nProj(state.projects.filter(p=>p.designer===d.id&&!p.parent).length)}`:''}</div></div>
-      <div class="btns"><button data-a="addp" title="Добавить проект этому дизайнеру">+ проект</button><button data-a="aisort" title="Автоматически разложить проекты по неделям: до 3 проектов в неделю, не больше 100%">Ai sort</button><button data-a="chain" title="Выстроить проекты подряд по оценке и фокус-фактору">⇥ подряд</button></div></div>
+      <div class="btns"><button data-a="addp" title="Добавить проект этому дизайнеру">+ проект</button><button data-a="aisort" title="Автоматически разложить проекты по неделям: до 3 проектов в неделю, не больше 100%">Ai sort</button><button data-a="chain" title="Выстроить проекты подряд по оценке и фокус-фактору">⇥ подряд</button>${nHidD(d)?`<button data-a="showh" title="Показать скрытые проекты">Показать скрытые · ${nHidD(d)}</button>`:''}</div></div>
       <div class="rgt">${dcs}</div></div>`;
     if(!d.collapsed) rowsOf(p=>p.designer===d.id).forEach(p=>{ h+=projRow(p,over,tints); });
   });
   const free=rowsOf(p=>!dById(p.designer)&&projectInTab(p));
   h+=`<div class="grow dh" data-drop="" style="height:38px"><div class="lft"><div class="nm2">Без дизайнера <span class="sum">· не учитывается в нагрузке</span></div>
-     <div class="btns"><button data-a="addp">+ проект</button></div></div><div class="rgt">${weeks.map((_,w)=>`<div class="cell ${Math.floor(w/2)%2?'alt':''}"></div>`).join('')}</div></div>`;
+     <div class="btns"><button data-a="addp">+ проект</button>${nHidD(null)?`<button data-a="showh" data-for="free" title="Показать скрытые проекты">Показать скрытые · ${nHidD(null)}</button>`:''}</div></div><div class="rgt">${weeks.map((_,w)=>`<div class="cell ${Math.floor(w/2)%2?'alt':''}"></div>`).join('')}</div></div>`;
   free.forEach(p=>{ h+=projRow(p,null); });
   if(!state.designers.length) h+=`<div class="empty">Добавьте дизайнера, затем проекты.</div>`;
 
@@ -1201,7 +1280,7 @@ document.addEventListener('change', e=>{
   const tr=t.closest('[data-pid]'), p=tr&&state.projects.find(x=>x.id===tr.dataset.pid);
   const dr=t.closest('[data-did]'), d=dr&&dById(dr.dataset.did);
   if(f==='pname'&&p) p.name=t.value.trim()||'Без названия';
-  else if(f==='pstatus'&&p) p.status=t.value;
+  else if(f==='pstatus'&&p){ p.status=t.value; projStatusToPlan(p); }
   else if(f==='est'&&p){ const v=Math.max(0,parseFloat(t.value)||0); if(!p.parent&&kidsOf(p).length) distributeEst(p,v); else p.est=v; }
   else if(f==='qdays'&&d){ const v=parseFloat(t.value); d.qd=(d.qd&&typeof d.qd==='object')?d.qd:{}; if(isNaN(v)||v===qDays) delete d.qd[qdKey()]; else d.qd[qdKey()]=clamp(v,0,200); }
   else if(f==='dcolor'&&d) d.cname=t.value;
@@ -1236,6 +1315,8 @@ document.addEventListener('click', e=>{
     if(prev.some(([,w])=>Object.keys(w).length)){ toast(`Недели проекта «${p.name}» сброшены`,false,()=>{ prev.forEach(([x,w])=>{ x.weeks=w; }); render(); }); }
     items.forEach(x=>{ x.weeks={}; });
   }
+  else if(a==='hidep'&&p){ p.hidden=true; toast(`Проект «${p.name}» скрыт`,false,()=>{ p.hidden=false; render(); }); }
+  else if(a==='showh'){ state.projects.forEach(x=>{ if(x.hidden&&(b.dataset.for==='free'?!dById(x.designer):(d&&x.designer===d.id))) x.hidden=false; }); }
   else if(a==='delp'&&p){ state.projects=state.projects.filter(x=>x!==p&&x.parent!==p.id); }
   else if(a==='addsub'&&p){ addKid(p); }
   else if(a==='subfold'&&p){ p.subCollapsed=!p.subCollapsed; }
@@ -1595,24 +1676,152 @@ function renderInitBtn(){
   const n=initName(projInit), b=$('#pdInitBtn');
   $('#pdInitTxt').textContent=n||'Без инициативы'; b.classList.toggle('ph',!n);
 }
+const PLAN_STAT2PROJ={'IDEATION':'id','GATE 0':'g0','GATE 1':'g1','GATE 2':'g2','RESULT ESTIMATION':'rr','BACKLOG':'cand','CANCELLED':'no'};
+const PLAN_PROJ2STAT={id:'IDEATION',g0:'GATE 0',g1:'GATE 1',g2:'GATE 2',rr:'RESULT ESTIMATION',cand:'BACKLOG',no:'CANCELLED'};
+let pdStat0='', pdPer0='';
+const planOfInit=id=>{ const n=initName(id); return n?HBC_PLAN.find(x=>planLabel(x)===n):null; };
+function pdSyncFromPlan(x){                       // подтянуть статус и дату гейта из «Плана»
+  const st=PLAN_STAT2PROJ[String(planGet(x,'stat')).toUpperCase()], d=planGet(x,'date');
+  if(st) pdB[0].type=st;
+  if(d&&GATE_TYPES.includes(pdB[0].type)){ pdB[0].from=d; pdB[0].to=d; }
+  pdStat0=pdB[0].type; pdPer0=pdB[0].from+'|'+pdB[0].to;
+  pdRender();
+}
+function projStatusToPlan(p){                    // статус проекта в «Роадмапе» -> статус инициативы в «Плане»
+  if(p.parent||!p.initiative) return;
+  const x=planOfInit(p.initiative), v=PLAN_PROJ2STAT[p.status]; if(!x||!v) return;
+  if(!planOptsOf('stat').includes(v)) (planOpts.stat=planOpts.stat||[]).push(v);
+  planSet(planKey(x),'stat',v);
+}
+function planPush(x){                           // статус и дата гейта из «Плана» -> проекты «Роадмапа» с этой инициативой
+  const it=state.initiatives.find(i=>i.name===planLabel(x)); if(!it) return 0;
+  const st=PLAN_STAT2PROJ[String(planGet(x,'stat')).toUpperCase()], d=planGet(x,'date'); let c=0;
+  allProjects().forEach(p=>{
+    if(p.parent||p.initiative!==it.id) return;
+    if(st) p.status=st;
+    if(d&&GATE_TYPES.includes(p.status)){
+      p.gates=p.gates||[]; let g=p.gates.find(y=>y.type===p.status);
+      if(!g){ p.gates.push({id:uid('gt'),type:p.status,from:d,to:d,decision:''}); }
+      else { if(!g.from||g.from>d) g.from=d; g.to=d; }
+    }
+    c++;
+  });
+  if(c) save();
+  return c;
+}
+function pdSyncToPlan(p){                         // записать изменения статуса и периода обратно в «План»
+  const x=planOfInit(p.parent?(state.projects.find(y=>y.id===p.parent)||{}).initiative:p.initiative); if(!x) return; const k=planKey(x);
+  if(pdB[0].type!==pdStat0&&PLAN_PROJ2STAT[pdB[0].type]){ const v=PLAN_PROJ2STAT[pdB[0].type]; if(!planOptsOf('stat').includes(v)) (planOpts.stat=planOpts.stat||[]).push(v); planSet(k,'stat',v); }
+  const per=pdB[0].from+'|'+pdB[0].to;
+  if(per!==pdPer0&&GATE_TYPES.includes(pdB[0].type)){ const d=pdB[0].to||pdB[0].from; if(d) planSet(k,'date',d); }
+}
+const planLabel=x=>(x.keys&&x.keys[0]?x.keys[0]+' · ':'')+x.name;
 function renderInitPanel(){
   const pn=$('#initPanel');
-  const rows=state.initiatives.map(i=>{
+  const planItems=(typeof HBC_PLAN!=='undefined'?HBC_PLAN:[]).filter(x=>x.name&&!planHid[planKey(x)]), planNames=new Set(planItems.map(planLabel));
+  const cur=initName(projInit);
+  let plan='';
+  [...new Set(planItems.map(x=>x.team))].forEach(team=>{
+    plan+=`<div class="ihd">${esc(team)}</div>`+planItems.filter(x=>x.team===team).map(x=>`<div class="ir ${planLabel(x)===cur?'sel':''}" data-ia="pickplan" data-pk="${esc(planKey(x))}"><span>${esc(planLabel(x))}</span></div>`).join('');
+  });
+  const rows=state.initiatives.filter(i=>!planNames.has(i.name)).map(i=>{
     if(initUI.edit===i.id) return `<div class="ir"><input id="initIn" value="${esc(i.name)}"></div>`;
     if(initUI.del===i.id){ const n=allProjects().filter(p=>p.initiative===i.id).length;
       return `<div class="ir del"><span>Удалить «${esc(i.name)}»${n?` (снимется с проектов: ${n})`:''}?</span><button class="ghost" data-ia="delyes" data-id="${i.id}">Да</button><button class="ghost" data-ia="delno">Нет</button></div>`; }
     return `<div class="ir ${i.id===projInit?'sel':''}" data-ia="pick" data-id="${i.id}"><span>${esc(i.name)}</span><button class="ghost" data-ia="ren" data-id="${i.id}" title="Переименовать">✎</button><button class="ghost" data-ia="del" data-id="${i.id}" title="Удалить инициативу">×</button></div>`;
   }).join('');
-  pn.innerHTML=`<div class="ir ${!projInit?'sel':''}" data-ia="pick" data-id=""><span class="muted">Без инициативы</span></div>${rows}<hr>`+
+  pn.innerHTML=`<div class="ir ${!projInit?'sel':''}" data-ia="pick" data-id=""><span class="muted">Без инициативы</span></div>${plan?`<div class="isec">Из раздела «План»</div>${plan}`:''}${rows?`<div class="isec">Свои инициативы</div>${rows}`:''}<hr>`+
     (initUI.add?`<div class="ir"><input id="initIn" placeholder="Название новой инициативы"></div>`:`<button type="button" class="iadd" data-ia="add">+ Инициатива</button>`);
   const inp=pn.querySelector('#initIn'); if(inp){ inp.focus(); inp.select(); }
 }
 function openInitPanel(){ initUI={edit:null,add:false,del:null}; renderInitPanel(); $('#initPanel').hidden=false; }
 function closeInitPanel(){ $('#initPanel').hidden=true; }
+let pdB=[], pdCalI=0, pdCm=null;
+function pdPh(){ document.querySelectorAll('#projDlg .cmap select').forEach(el=>el.classList.toggle('ph',el.value==='')); }
+function pdFillTeams(cur){
+  const gid=$('#pdDir').value, ts=state.teams.filter(t=>!gid||t.group===gid);
+  $('#pdTeam').innerHTML='<option value="">— нет —</option>'+ts.map(t=>{ const g=state.groups.find(x=>x.id===t.group); return `<option value="${t.id}">${esc(t.name)}${!gid&&g?' · '+esc(g.name):''}</option>`; }).join('');
+  $('#pdTeam').value=ts.some(t=>t.id===cur)?cur:'';
+}
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmtDMY=x=>x.split('-').reverse().join('.');
+const rangeText=b=>b.from&&b.to?(b.from===b.to?fmtDMY(b.from):fmtDMY(b.from)+' – '+fmtDMY(b.to)):b.from?fmtDMY(b.from)+' – …':'';
+function pdRender(){
+  pdCalClose();
+  $('#pdBlocks').innerHTML=pdB.map((b,i)=>{
+    const on=GATE_TYPES.includes(b.type), keys=i===0?Object.keys(ST):GATE_TYPES, txt=rangeText(b);
+    return `<div class="cmap pg3 g2${i?' x':''}" data-i="${i}">
+      <label>Статус<select data-k="type">${keys.map(k=>`<option value="${k}"${k===b.type?' selected':''}>${esc(ST[k])}</option>`).join('')}</select></label>
+      <label>Период<button type="button" class="prange${on?'':' dis'}" data-k="range"${on?'':' disabled title="Период и решение задаются для статусов id, G0, G1, G2, RR"'}><span class="${txt?'':'ph'}">${txt||'Выберите период'}</span><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></button></label>
+      <label>Решение<select data-k="decision"${on?'':' disabled'}><option value="">Подготовка</option>${['go','kill','rework'].map(k=>`<option value="${k}"${on&&k===b.decision?' selected':''}>${DEC_NAME[k]}</option>`).join('')}</select></label>
+      ${i?'<button type="button" class="gdel" data-del="1" title="Убрать гейт">×</button>':''}
+    </div>`;
+  }).join('');
+  pdPh();
+}
+function pdCalClose(){ $('#pdCal').hidden=true; document.querySelectorAll('#pdBlocks .prange.open').forEach(b=>b.classList.remove('open')); }
+function pdAnchor(){ return document.querySelector(`#pdBlocks [data-i="${pdCalI}"] .prange`); }
+function pdCalPlace(){
+  const c=$('#pdCal'), a=pdAnchor(); if(!a) return; const r=a.getBoundingClientRect(), h=c.offsetHeight, w=c.offsetWidth;
+  let top=r.bottom+4; if(top+h>innerHeight-8) top=Math.max(8,r.top-h-4);
+  c.style.top=top+'px'; c.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+}
+function pdCalDraw(){
+  const {y,m}=pdCm, b=pdB[pdCalI], a=b.from, e=b.to;
+  const first=new Date(y,m,1), off=(first.getDay()+6)%7, n=new Date(y,m+1,0).getDate();
+  let cells=''; for(let k=0;k<off;k++) cells+='<span></span>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(y,m,d), id=ymd(dt), wd=dt.getDay(), we=wd===0||wd===6;
+    const cls=[we?'we':'', a&&id===a?'st':'', e&&id===e?'en':'', a&&e&&id>a&&id<e?'in':''].filter(Boolean).join(' ');
+    cells+=`<button type="button" class="${cls}" data-d="${id}">${d}</button>`;
+  }
+  $('#pdCal').innerHTML=`<div class="ch"><button type="button" data-n="-1">‹</button><span>${MN[m]} ${y}</span><button type="button" data-n="1">›</button></div>
+    <div class="cw"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cgd">${cells}</div>
+    <div class="cf"><span>${a&&!e?'Выберите конец периода':'Выберите начало и конец'}</span><button type="button" data-clr="1">Очистить</button></div>`;
+}
+function pdCalOpen(i){
+  pdCalI=i; const a=pdB[i].from, base=a?new Date(a+'T00:00:00'):new Date(state.cur.y,(state.cur.q-1)*3,1);
+  pdCm={y:base.getFullYear(),m:base.getMonth()}; pdCalDraw(); $('#pdCal').hidden=false; pdAnchor().classList.add('open'); pdCalPlace();
+}
+function pdSetRange(i){ const btn=document.querySelector(`#pdBlocks [data-i="${i}"] .prange span`); const t=rangeText(pdB[i]); btn.textContent=t||'Выберите период'; btn.className=t?'':'ph'; }
+$('#projDlg').addEventListener('scroll',()=>{ if(!$('#pdCal').hidden) pdCalPlace(); });
+addEventListener('resize',()=>{ if(!$('#pdCal').hidden) pdCalPlace(); });
+$('#pdBlocks').addEventListener('click',e=>{
+  const row=e.target.closest('[data-i]'); if(!row) return; const i=+row.dataset.i;
+  if(e.target.closest('[data-del]')){ pdB.splice(i,1); pdRender(); return; }
+  if(e.target.closest('.prange')){ e.preventDefault(); if(!$('#pdCal').hidden&&pdCalI===i) pdCalClose(); else { pdCalClose(); pdCalOpen(i); } }
+});
+$('#pdBlocks').addEventListener('change',e=>{
+  const row=e.target.closest('[data-i]'), k=e.target.dataset.k; if(!row||!k||k==='range') return; const i=+row.dataset.i;
+  pdB[i][k]=e.target.value; if(k==='type') pdRender(); else pdPh();
+});
+$('#pdAddGate').onclick=()=>{ const used=new Set(pdB.map(b=>b.type)); pdB.push({id:'',type:GATE_TYPES.find(t=>!used.has(t))||'g0',from:'',to:'',decision:''}); pdRender(); };
+$('#pdCal').addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return; e.preventDefault(); const b=pdB[pdCalI];
+  if(t.dataset.n){ pdCm.m+=+t.dataset.n; if(pdCm.m<0){ pdCm.m=11; pdCm.y--; } if(pdCm.m>11){ pdCm.m=0; pdCm.y++; } pdCalDraw(); pdCalPlace(); return; }
+  if(t.dataset.clr){ b.from=''; b.to=''; pdSetRange(pdCalI); pdCalDraw(); return; }
+  if(t.dataset.d){
+    const d=t.dataset.d;
+    if(!b.from||b.to){ b.from=d; b.to=''; pdSetRange(pdCalI); pdCalDraw(); }
+    else { if(d<b.from){ b.to=b.from; b.from=d; } else b.to=d; pdSetRange(pdCalI); pdCalClose(); }
+  }
+});
 function openProj(pid){
   const p=state.projects.find(x=>x.id===pid); if(!p) return;
   projFor=pid; projInit=effInitId(p)||'';
   $('#pdName').value=p.name; $('#pdDesc').value=p.note||''; $('#pdCom').value=p.comment||'';
+  const par=p.parent?state.projects.find(x=>x.id===p.parent):null;
+  const tm0=teamById(effTeamId(p)), g0=(p.direction&&state.groups.find(g=>g.name===p.direction))||(tm0&&state.groups.find(g=>g.id===tm0.group))||null;
+  $('#pdDir').innerHTML='<option value="">— нет —</option>'+state.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');
+  $('#pdDir').value=g0?g0.id:'';
+  pdFillTeams(effTeamId(p)||'');
+  $('#pdDes').innerHTML='<option value="">— без дизайнера —</option>'+state.designers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
+  $('#pdDes').value=p.designer||'';
+  ['#pdDir','#pdTeam','#pdDes'].forEach(id=>{ $(id).disabled=!!par; $(id).title=par?'У подзадачи берётся от темы':''; });
+    { const gs=[...(p.gates||[])].sort((a,b)=>(a.from||'')<(b.from||'')?-1:1), k=gs.findIndex(g=>g.type===p.status), m=k>=0?gs.splice(k,1)[0]:null;
+    pdB=[{id:m?m.id:'',type:p.status,from:m?m.from||'':'',to:m?m.to||'':'',decision:m?m.decision||'':''}].concat(gs.map(g=>({id:g.id||'',type:g.type,from:g.from||'',to:g.to||'',decision:g.decision||''}))); }
+  pdRender();
+  pdPh();
   renderInitBtn(); closeInitPanel();
   $('#projDlg h3').textContent=p.parent?'Подзадача':'Проект';
   $('#pdInitBtn').disabled=!!p.parent; if(p.parent) $('#pdInitTxt').textContent+=' (наследуется от темы)';
@@ -1620,7 +1829,11 @@ function openProj(pid){
 }
 function saveProj(){
   const p=state.projects.find(x=>x.id===projFor);
-  if(p){ p.name=$('#pdName').value.trim()||'Без названия'; if(!p.parent) p.initiative=projInit; p.note=$('#pdDesc').value.trim(); p.comment=$('#pdCom').value.trim(); }
+  if(p){ p.name=$('#pdName').value.trim()||'Без названия'; if(!p.parent) p.initiative=projInit; p.note=$('#pdDesc').value.trim(); p.comment=$('#pdCom').value.trim(); pdSyncToPlan(p);
+    p.status=pdB[0].type;
+    if(!p.parent){ p.team=$('#pdTeam').value; p.designer=$('#pdDes').value||null; const dg=state.groups.find(g=>g.id===$('#pdDir').value); p.direction=dg?dg.name:''; }
+    p.gates=pdB.filter(b=>GATE_TYPES.includes(b.type)&&(b.from||b.to||b.decision)).map(b=>{ let a=b.from, e=b.to; if(a&&e&&a>e){ const x=a; a=e; e=x; } return {id:b.id||uid('gt'),type:b.type,from:a,to:e,decision:b.decision}; });
+  }
   $('#projDlg').close(); render();
 }
 function commitInit(v){
@@ -1634,6 +1847,11 @@ $('#initPanel').addEventListener('click',e=>{
   const b=e.target.closest('[data-ia]'); if(!b) return;
   const a=b.dataset.ia, id=b.dataset.id;
   if(a==='pick'){ projInit=id; renderInitBtn(); closeInitPanel(); return; }
+  if(a==='pickplan'){
+    const x=HBC_PLAN.find(y=>planKey(y)===b.dataset.pk); if(!x) return; const name=planLabel(x);
+    let it=state.initiatives.find(i=>i.name===name); if(!it){ it={id:uid('i'),name}; state.initiatives.push(it); }
+    projInit=it.id; renderInitBtn(); closeInitPanel(); pdSyncFromPlan(x); return;
+  }
   if(a==='ren') initUI={edit:id,add:false,del:null};
   else if(a==='add') initUI={edit:null,add:true,del:null};
   else if(a==='del') initUI={edit:null,add:false,del:id};
@@ -1650,11 +1868,14 @@ $('#initPanel').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); commitInit(e.target.value); }
   else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); initUI={edit:null,add:false,del:null}; renderInitPanel(); }
 });
-$('#projDlg').addEventListener('mousedown',e=>{ if(!$('#initPanel').hidden&&!e.target.closest('.inb')) closeInitPanel(); });
-$('#projDlg').addEventListener('cancel',e=>{ if(!$('#initPanel').hidden){ e.preventDefault(); closeInitPanel(); } });
+$('#projDlg').addEventListener('mousedown',e=>{ if(!$('#pdCal').hidden&&!e.target.closest('#pdCal,.prange')) pdCalClose(); if(!$('#initPanel').hidden&&!e.target.closest('.inb')) closeInitPanel(); });
+$('#projDlg').addEventListener('cancel',e=>{ if(!$('#pdCal').hidden){ e.preventDefault(); pdCalClose(); } else if(!$('#initPanel').hidden){ e.preventDefault(); closeInitPanel(); } });
 $('#pdSave').onclick=saveProj;
+$('#pdDir').onchange=()=>{ pdFillTeams($('#pdTeam').value); pdPh(); };
+$('#pdTeam').onchange=()=>{ const t=teamById($('#pdTeam').value); if(t){ $('#pdDir').value=t.group; } pdPh(); };
+$('#pdDes').onchange=pdPh;
 $('#pdCancel').onclick=()=>$('#projDlg').close();
-$('#projDlg').addEventListener('keydown',e=>{ if(e.target.id==='initIn') return; if(e.key==='Enter'&&(e.metaKey||e.ctrlKey||(e.target.id!=='pdDesc'&&e.target.id!=='pdCom'&&e.target.id!=='pdInitBtn'))){ e.preventDefault(); saveProj(); } });
+$('#projDlg').addEventListener('keydown',e=>{ if(e.target.id==='initIn'||e.target.closest('#pdCal,.prange')) return; if(e.key==='Enter'&&(e.metaKey||e.ctrlKey||(e.target.id!=='pdDesc'&&e.target.id!=='pdCom'&&e.target.id!=='pdInitBtn'))){ e.preventDefault(); saveProj(); } });
 
 // ---------- JSON ----------
 $('#btnExport').onclick=()=>{
@@ -1696,7 +1917,15 @@ const STATUS_WORDS={'да':'id','кандидат':'cand','hold':'hold','нет'
 const statusOf=v=>{ const t=String(v||'').trim().toLowerCase(); if(STATUS_WORDS[t]) return STATUS_WORDS[t]; const k=Object.keys(ST).find(k=>k===t||ST[k].toLowerCase()===t); return k||'id'; };
 const colLetter=i=>(i>=26?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26);
 const MAPS=[['#mName','name'],['#mNote','note'],['#mInit','init'],['#mStat','stat'],['#mTeam','team'],['#mDes','des'],['#mEst','est'],['#mEst2','est2']];
-let csvHead=[], csvBody=[];
+let csvHead=[], csvBody=[], csvTab='design';
+const PMAPS=[['#pKey','key'],['#pName','name'],['#pTeam','team'],['#pPrio','prio'],['#pStat','stat'],['#pDate','date'],['#pFt','ft']];
+const pMapKey='loadplanner.csvmapP';
+function csvVis(){
+  const has=rows.length>0;
+  $('#csvMap').hidden=!(has&&csvTab==='design'); $('#csvTgt').hidden=!(has&&csvTab==='design'); $('#csvMapP').hidden=!(has&&csvTab==='prod');
+  document.querySelectorAll('#csvDlg [data-ct]').forEach(b=>b.classList.toggle('on',b.dataset.ct===csvTab));
+}
+function csvSetTab(t){ csvTab=t; try{ localStorage.setItem('loadplanner.csvtab',t); }catch(e){} csvVis(); csvRefresh(); }
 const mapKey='loadplanner.csvmap';
 function csvLoad(){
   rows=parseCSV($('#csvText').value);
@@ -1707,8 +1936,8 @@ function csvLoad(){
   const opts=none=>(none?'<option value="-1">— нет —</option>':'')+cols.map(i=>`<option value="${i}">${colLetter(i)} · ${esc(csvHead[i])}</option>`).join('');
   MAPS.forEach(([id,k])=>{ $(id).innerHTML=opts(!['name','est','est2'].includes(k)); });
   $('#mDes').insertAdjacentHTML('afterbegin','<option value="h">Столбцы с именами в шапке</option>');
-  $('#csvMap').hidden=!rows.length;
-  $('#csvTgt').hidden=!rows.length;
+  csvVis();
+  { const names=[...new Set([...state.groups.map(g=>g.name),'ВХ','НВС','Посутка'])]; $('#tDir').innerHTML='<option value="">— не указано —</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__other">Другое…</option>'; }
   { const cy=state.cur.y; $('#tY').innerHTML=Array.from({length:Math.max(2040,cy)-Math.min(2024,cy)+1},(_,i)=>Math.min(2024,cy)+i).map(y=>`<option>${y}</option>`).join(''); $('#tY').value=String(cy); $('#tQ').value=String(state.cur.q); }
   const find=re=>csvHead.findIndex(c=>re.test(c));
   const tot=find(/тотал/i);
@@ -1724,7 +1953,16 @@ function csvLoad(){
   }catch(e){}
   MAPS.forEach(([id,k])=>{ $(id).value=String(v[k]); if($(id).value!==String(v[k])) $(id).selectedIndex=(k==='est2'||(k==='est'&&v.des==='h'))?$(id).options.length-1:0; });
   try{ const d=localStorage.getItem('loadplanner.csvdir'); if(d!==null){ const o=[...$('#tDir').options].find(x=>x.value===d||x.text===d); if(o) $('#tDir').value=o.value; else { $('#tDir').value='__other'; $('#tDirNew').value=d; } } }catch(e){}
-  csvRefresh();
+  { // вкладка «Инициативы продукта»
+    const optsP=none=>(none?'<option value="-1">— нет —</option>':'')+cols.map(i=>`<option value="${i}">${colLetter(i)} · ${esc(csvHead[i])}</option>`).join('');
+    PMAPS.forEach(([id,k])=>{ $(id).innerHTML=optsP(!['key','name'].includes(k)); });
+    const f=re=>csvHead.findIndex(c=>re.test(c));
+    const pv={key:Math.max(0,f(/№|goal|номер/i)), name:Math.max(0,f(/название цели/i)>=0?f(/название цели/i):f(/название/i)), team:f(/команд/i), prio:f(/приоритет/i), stat:f(/^статус/i), date:f(/gate|дата/i), ft:f(/fast/i)};
+    try{ const sv=JSON.parse(localStorage.getItem(pMapKey)||'null'); if(sv) Object.keys(sv).forEach(k=>{ const i=sv[k]==null?-1:csvHead.indexOf(sv[k]); if(i>=0||sv[k]===null) pv[k]=i; }); }catch(e){}
+    PMAPS.forEach(([id,k])=>{ $(id).value=String(pv[k]); if($(id).value!==String(pv[k])) $(id).selectedIndex=0; });
+  }
+  try{ csvTab=localStorage.getItem('loadplanner.csvtab')==='prod'?'prod':'design'; }catch(e){}
+  csvVis(); csvRefresh();
 }
 const csvDir=()=>{ const v=$('#tDir').value; return v==='__other'?$('#tDirNew').value.trim():v; };
 function csvItems(){
@@ -1743,7 +1981,47 @@ function csvItems(){
   });
   return out;
 }
+const isoOf=v=>{ v=String(v||'').trim(); let m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v); if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v); return m?m[0]:''; };
+const ftOf=v=>{ v=String(v||'').trim().toLowerCase(); return /^(да|true|yes|1|y)$/.test(v)?'Да':/^(нет|false|no|0|n)$/.test(v)?'Нет':''; };
+const dirOfTeam=t=>/B2C/i.test(t)?'B2C':/B2B/i.test(t)?'B2B':(HBC_TEAMDIR[t]||'B2B');
+function prodItems(){
+  const ci=id=>+$(id).value, cell=(r,i)=>i>=0?(r[i]||'').trim():'', out=[];
+  csvBody.forEach(r=>{
+    const key=cell(r,ci('#pKey')), name=cell(r,ci('#pName')); if(!key&&!name) return;
+    const pr=cell(r,ci('#pPrio'));
+    out.push({key,name,team:cell(r,ci('#pTeam')),prio:/^P\d/i.test(pr)?pr.toUpperCase():'',stat:cell(r,ci('#pStat')),date:isoOf(cell(r,ci('#pDate'))),ft:ftOf(cell(r,ci('#pFt'))),exists:!!(key&&HBC_PLAN.find(x=>x.keys.includes(key)))});
+  });
+  return out;
+}
+function prodRefresh(){
+  const items=prodItems(); const nNew=items.filter(x=>!x.exists).length;
+  $('#csvPrev').innerHTML=items.length
+    ? `<div style="padding:8px 10px;color:var(--muted)">Инициатив: ${items.length}. Новых: ${nNew}, обновится: ${items.length-nNew}. Данные попадут во вкладку «План».</div><table><tr><th>№ цели</th><th>Название</th><th>Команда</th><th>Приоритет</th><th>Статус</th><th>Gate date</th><th>Fast track</th><th></th></tr>${items.slice(0,60).map(x=>`<tr><td>${esc(x.key)}</td><td>${esc(x.name)}</td><td>${esc(x.team)}</td><td>${esc(x.prio)}</td><td>${esc(x.stat)}</td><td>${x.date?x.date.split('-').reverse().join('.'):''}</td><td>${esc(x.ft)}</td><td>${x.exists?'':'новая'}</td></tr>`).join('')}</table>${items.length>60?`<div style="padding:4px 8px;color:var(--muted)">… и ещё ${items.length-60}</div>`:''}`
+    : '<div style="padding:10px;color:var(--muted)">По выбранным столбцам инициатив не нашлось.</div>';
+  return items;
+}
+function prodGo(){
+  const items=prodRefresh(); if(!items.length) return;
+  try{ const sv={}, hd=id=>{ const i=+$(id).value; return i>=0?csvHead[i]:null; }; PMAPS.forEach(([id,k])=>{ sv[k]=hd(id); }); localStorage.setItem(pMapKey,JSON.stringify(sv)); }catch(e){}
+  let n=0;
+  items.forEach(it=>{
+    let x=it.key?HBC_PLAN.find(y=>y.keys.includes(it.key)):null;
+    if(it.team&&!(it.team in HBC_TEAMDIR)) HBC_TEAMDIR[it.team]=dirOfTeam(it.team);
+    if(!x){ x={id:'c'+Date.now().toString(36)+(n++),custom:true,dir:dirOfTeam(it.team),team:it.team||'Без команды',name:it.name,keys:[it.key],prio:''}; HBC_PLAN.push(x); planCustom.push(x); if(!(x.team in HBC_TEAMDIR)) HBC_TEAMDIR[x.team]=x.dir; }
+    else if(it.team){ x.team=it.team; x.dir=dirOfTeam(it.team); }
+    const k=planKey(x);
+    [['prio',it.prio],['stat',it.stat],['date',it.date],['ft',it.ft]].forEach(([c,v])=>{
+      if(['prio','stat'].includes(c)&&v&&!planOptsOf(c).includes(v)) (planOpts[c]=planOpts[c]||[]).push(v);
+      planSet(k,c,v);
+    });
+    delete planHid[k]; planPush(x);
+  });
+  planSave(); view='plan'; try{ localStorage.setItem('loadplanner.view','plan'); }catch(e){}
+  $('#csvDlg').close(); render();
+}
 function csvRefresh(){
+  csvVis();
+  if(csvTab==='prod'){ document.querySelectorAll('#csvDlg .cmap select').forEach(el=>el.classList.toggle('ph',el.value===''||el.value==='-1')); if(!rows.length){ $('#csvPrev').innerHTML='<div style="padding:10px;color:var(--muted)">Выберите файл — здесь появится предпросмотр.</div>'; return []; } return prodRefresh(); }
   document.querySelectorAll('#csvDlg .cmap select').forEach(el=>el.classList.toggle('ph',el.value===''||el.value==='-1'));
   const hd=$('#mDes').value==='h';
   $('#tDirNew').hidden=$('#tDir').value!=='__other';
@@ -1755,12 +2033,15 @@ function csvRefresh(){
     : '<div style="padding:10px;color:var(--muted)">По выбранным столбцам проектов не нашлось.</div>';
   return items;
 }
-$('#btnCsv').onclick=()=>{ $('#csvText').value=''; $('#csvFile').value=''; csvLoad(); $('#csvDlg').showModal(); };
+$('#btnCsv').onclick=()=>{ $('#csvText').value=''; $('#csvFile').value=''; try{ csvTab=localStorage.getItem('loadplanner.csvtab')==='prod'?'prod':'design'; }catch(e){} csvLoad(); $('#csvDlg').showModal(); };
 $('#csvCancel').onclick=()=>$('#csvDlg').close();
 MAPS.forEach(([id])=>{ $(id).onchange=csvRefresh; });
+PMAPS.forEach(([id])=>{ $(id).onchange=csvRefresh; });
+document.querySelectorAll('#csvDlg [data-ct]').forEach(b=>{ b.onclick=()=>csvSetTab(b.dataset.ct); });
 $('#tDir').onchange=csvRefresh; $('#tDirNew').oninput=csvRefresh;
 $('#csvFile').onchange=e=>{ const f=e.target.files[0]; if(f) f.text().then(t=>{ $('#csvText').value=t.replace(/^﻿/,''); csvLoad(); }); };
 $('#csvGo').onclick=()=>{
+  if(csvTab==='prod'){ prodGo(); return; }
   const items=csvRefresh(); if(!items.length) return;
   try{
     const sv={}, hd=id=>{ const i=+$(id).value; return i>=0?csvHead[i]:null; };
@@ -1780,7 +2061,7 @@ $('#csvGo').onclick=()=>{
     if(it.team){
       let t=state.teams.find(x=>x.name.toLowerCase()===it.team.toLowerCase());
       if(!t){
-        const gp=it.team.split(' ')[0]; let g=state.groups.find(x=>x.name.toLowerCase()===gp.toLowerCase());
+        const gp=csvDir()||it.team.split(' ')[0]; let g=state.groups.find(x=>x.name.toLowerCase()===gp.toLowerCase());
         if(!g){ g={id:uid('g'),name:gp}; state.groups.push(g); }
         t={id:uid('t'),name:it.team,group:g.id}; state.teams.push(t);
       }
@@ -1799,7 +2080,7 @@ $('#csvGo').onclick=()=>{
 // ================= Аналитика по кварталам =================
 const MS=864e5;
 let view='roadmap';
-try{ view=localStorage.getItem('loadplanner.view')||'roadmap'; if(!['roadmap','capacity','analytics'].includes(view)) view='roadmap'; }catch(e){}
+try{ view=localStorage.getItem('loadplanner.view')||'roadmap'; if(!['roadmap','capacity','plan','analytics'].includes(view)) view='roadmap'; }catch(e){}
 function parseKey(k){ const m=/^(\d+)-Q(\d)$/.exec(k); return {y:+m[1],q:+m[2]}; }
 function qLabel(k){ const c=parseKey(k); return `Q${c.q}'${String(c.y).slice(2)}`; }
 function calFor(c){
@@ -1833,7 +2114,7 @@ function snapshotFor(key){
   });
   const byId=Object.fromEntries(P.map(x=>[x.id,x])), hasKids=new Set(P.filter(x=>x.parent).map(x=>x.parent));
   const pr=P.map(p=>{ const par=p.parent&&byId[p.parent], t=state.teams.find(x=>x.id===(par?par.team:p.team)), tg=t&&state.groups.find(x=>x.id===t.group);
-    return {id:p.id,name:p.name,designer:p.designer,team:t?t.name:'',tgroup:tg?tg.name:'',status:p.status,est:+p.est||0,weeks:{...p.weeks},deadline:p.deadline||'',deadlines:[...(p.deadlines||[])],gates:(p.gates||[]).filter(g=>g.from&&g.to).map(g=>({type:g.type,from:g.from,to:g.to})),initiative:initName(par?par.initiative:p.initiative),dir:p.direction||(par&&par.direction)||'',comment:p.comment||'',parent:par?par.id:'',pstatus:par?par.status:'',leaf:!!par||!hasKids.has(p.id)}; });
+    return {id:p.id,name:p.name,designer:p.designer,team:t?t.name:'',tgroup:tg?tg.name:'',status:p.status,est:+p.est||0,weeks:{...p.weeks},deadline:p.deadline||'',deadlines:[...(p.deadlines||[])],gates:(p.gates||[]).filter(g=>g.from&&g.to).map(g=>({type:g.type,from:g.from,to:g.to,decision:g.decision||''})),initiative:initName(par?par.initiative:p.initiative),dir:p.direction||(par&&par.direction)||(tg?tg.name:''),comment:p.comment||'',parent:par?par.id:'',pstatus:par?par.status:'',leaf:!!par||!hasKids.has(p.id)}; });
   return {at:new Date().toISOString(),designers:ds,projects:pr};
 }
 function planDaysFor(cal,marks,wm,upTo){
@@ -1850,7 +2131,8 @@ const dMarks=(snap,id)=>{ const d=snap&&snap.designers.find(x=>x.id===id); retur
 
 // --- журнал изменений: разница двух снимков ---
 const dlStr = sp => (sp.deadlines&&sp.deadlines.length?sp.deadlines:(sp.deadline?[sp.deadline]:[])).map(x=>x.split('-').reverse().join('.')).join(', ');
-const gatesStr = sp => (sp.gates||[]).filter(g=>g.from&&g.to).map(g=>`${STS[g.type]||g.type} ${fmtIso(g.from)}–${fmtIso(g.to)}`).join('; ');
+const DEC_NAME={go:'Go',kill:'Kill',rework:'Rework'};
+const gatesStr = sp => (sp.gates||[]).filter(g=>g.from&&g.to).map(g=>`${STS[g.type]||g.type} ${fmtIso(g.from)}–${fmtIso(g.to)}${g.decision?' · '+DEC_NAME[g.decision]:''}`).join('; ');
 function diffSnap(a,b,key){
   const ev=[], cal=calFor(parseKey(key));
   const dn=id=>{ const d=b.designers.find(x=>x.id===id)||a.designers.find(x=>x.id===id); return d?d.name:'Без дизайнера'; };
@@ -2251,7 +2533,7 @@ function openStatus(btn,pid){
   const r=btn.getBoundingClientRect(), h=el.offsetHeight;
   el.style.left=clamp(r.left,8,innerWidth-el.offsetWidth-8)+'px';
   el.style.top=(r.bottom+h+10>innerHeight&&r.top-h-8>8?r.top-h-8:Math.max(8,Math.min(r.bottom+6,innerHeight-h-8)))+'px';
-  el.onclick=e=>{ const b=e.target.closest('[data-s]'); if(!b) return; p.status=b.dataset.s; closeStatus(); render(); };
+  el.onclick=e=>{ const b=e.target.closest('[data-s]'); if(!b) return; p.status=b.dataset.s; projStatusToPlan(p); closeStatus(); render(); };
 }
 document.addEventListener('mousedown',e=>{ if(sp&&!e.target.closest('#stPop')&&!e.target.closest('.stbtn')) closeStatus(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeStatus(); });
@@ -2273,13 +2555,207 @@ function openClr(btn,did){
 document.addEventListener('mousedown',e=>{ if(cp&&!e.target.closest('#clrPop')&&!e.target.closest('.clrpin')) closeClr(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeClr(); });
 
+// ================= План HBC: декабрь 2026 – январь 2027 =================
+// Источник: прогресс-ревью от 2 декабря 2026 (HBC_план_декабрь_январь.md). Тип гейта указан только там, где он назван в протоколе.
+const HBC_SRC='Прогресс-ревью от 02.12.2026';
+const HBC_PLAN=[
+ // ---- B2B ----
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Чаты после рассылок',keys:['GOAL-685'],prio:'P2',jira:'RESEARCH',ft:true,dec:{date:'2026-12-08',note:'Ответить на вопросы предыдущего гейта и выйти на гейт'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Царь-тул аналитики для команды продаж',keys:['GOAL-681'],prio:'P0',jira:'IDEATION',dec:{type:'g1',date:'2026-12-15',note:'Продолжить работу с аналитиками, представить результат на Gate 1'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Сквозной end-to-end мониторинг',keys:['GOAL-686'],prio:'P0',dec:{type:'g2',date:'2026-12-15',note:'Подготовить дашборды к Gate 2'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Биллинг застройщика V1',keys:['GOAL-680'],prio:'P0',dec:{date:'2026-12-17',note:'Продолжить discovery, подготовиться к внешнему гейту'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Биллинг чатов без передачи номера',keys:['GOAL-679'],prio:'P2',dec:{type:'id',date:'2026-12-22',note:'Продолжить Ideation после первичной оценки числа таких чатов'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Скидка в ЛК за полноту контента',keys:['GOAL-737'],prio:'P0',prioNote:'на встрече обсуждали P0 и P1',dec:{date:'2026-12-22',note:'Подготовить гейт до конца года'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Правка ЛК после дизайн-чека',keys:['GOAL-673'],prio:'',jan:{date:'2027-01-12',note:'Описана как эпик'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Уход от «Моих объявлений»',keys:['GOAL-674'],prio:'',jan:{date:'2027-01-12',note:'Описан как эпик, обсуждали показ результата'}},
+ {dir:'B2B',team:'HBC B2B CoreTech',name:'Выгода за счет Циан',keys:['GOAL-664'],prio:'',jan:{date:'2027-01-19',note:''}},
+
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Мультиформат',keys:['GOAL-609'],prio:'P0',prioNote:'приоритет остался предметом обсуждения',dec:{date:'2026-12-15',note:'Довести до гейта'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Stone 2027',keys:['GOAL-723'],prio:'',dec:{date:'2026-12-22',note:'Проработать'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'CPA-формат с лид-формой',keys:['GOAL-803'],prio:'',dec:{type:'g0',date:'2026-12-22',note:'По возможности взять в исследование, обсуждался как возможный Gate 0'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Smartis',keys:['GOAL-607'],prio:'P1',dec:{date:'2026-12-08',note:'Подвести итоги, когда будет готова аналитика'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Скрытие дисклеймеров',keys:['GOAL-749'],prio:'P2',jira:'RESEARCH',dec:{date:'2026-12-08',note:'Проработать MVP после Gate 0'},jan:{note:'Разработку обсуждали на Q1'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Рекламная аналитика: метрика раздражения пользователей',keys:['GOAL-603'],prio:'P2',dec:{note:'Собрать результаты опроса'},jan:{date:'2027-01-19',note:'Предварительная дата, на встрече названа маловероятной'}},
+ {dir:'B2B',team:'HBC B2B MarTech',name:'Спецпроект ПИК',keys:['GOAL-604'],prio:'',dec:{note:'Запустить второй эксперимент и начать сбор статистики'},jan:{note:'Сбор статистики до конца января'}},
+
+ {dir:'B2B',team:'HBC B2B Upsale',name:'Детализация тарифной сетки и повышение цен',keys:['GOAL-671'],prio:'P0',dec:{date:'2026-12-15',note:'Просчитать варианты, представить на гейте или рабочей группе. Расчёты «до 30-го»'}},
+ {dir:'B2B',team:'HBC B2B Upsale',name:'Платные переходы на сайт застройщика',keys:['GOAL-670'],prio:'P1',dec:{date:'2026-12-15',note:'Просчитать эксперимент и выйти на гейт'}},
+ {dir:'B2B',team:'HBC B2B Upsale',name:'Элитная недвижимость',keys:['GOAL-669'],prio:'P1',prioNote:'на ревью прозвучал P2',dec:{date:'2026-12-08',note:'Результаты исследования и аналитика на внутреннем Gate 0.5'}},
+ {dir:'B2B',team:'HBC B2B Upsale',name:'Прогнозатор показов и кликов в Аукционе',keys:['GOAL-668'],prio:'P1',prioNote:'в Jira указан P2',dec:{note:'Завершить разработку и запустить пилот'},jan:{date:'2027-01-19',note:'Гейт по результатам пилота, эксперимент 4–6 недель'}},
+
+ // ---- B2C ----
+ {dir:'B2C',team:'HBC B2C Core',name:'Карточка объекта с информацией о ЖК и переходом в карточку ЖК',keys:['GOAL-666'],prio:'P0',dec:{type:'g1',date:'2026-12-22',note:'Подготовить исследование и дизайн эксперимента'}},
+ {dir:'B2C',team:'HBC B2C Core',name:'Сценарии открытия точек входа на карте',keys:['GOAL-692'],prio:'P0',dec:{type:'g1',date:'2026-12-22',note:'Рассчитать дизайн эксперимента, пока идёт предыдущий на карте'}},
+ {dir:'B2C',team:'HBC B2C Core',name:'3D-туры',keys:['GOAL-693'],prio:'P2',dec:{type:'g1',date:'2026-12-15',note:'Собрать данные от продаж и оценить потенциал'}},
+ {dir:'B2C',team:'HBC B2C Core',name:'SEO карточки ЖК',keys:['GOAL-696'],prio:'P1',dec:{type:'g1',date:'2026-12-15',note:'Продолжить discovery по уникальным описаниям объектов, провести синк'}},
+ {dir:'B2C',team:'HBC B2C Core',name:'Дома, которые изменили города за 25 лет',keys:['GOAL-694'],prio:'',jan:{date:'2027-01-19',note:''}},
+ {dir:'B2C',team:'HBC B2C Core',name:'Сравнение ЖК',keys:['GOAL-763'],prio:'',jan:{date:'2027-01-19',note:''}},
+ {dir:'B2C',team:'HBC B2C Core',name:'SEO-блок с экспертным мнением о застройщике',keys:['GOAL-697'],prio:'',jan:{date:'2027-01-26',note:'Для Q1 обсуждали отдельную встречу Ideation'}},
+
+ {dir:'B2C',team:'HBC B2C Growth',name:'Развитие подборок',keys:['GOAL-699'],prio:'P2',dec:{date:'2026-12-08',note:'После возврата в research показать аналитику и получить решение о продолжении'}},
+ {dir:'B2C',team:'HBC B2C Growth',name:'Бронирование и квалификация трафика',keys:['GOAL-716','GOAL-718'],prio:'P1',dec:{date:'2026-12-08',note:'«Уверенный»: согласовать макеты и стоимость. «Неуверенный»: обсудить с партнёром, затем концепция на гейт'}},
+ {dir:'B2C',team:'HBC B2C Growth',name:'Монеты и молнии в РМК',keys:['GOAL-656'],prio:'P1',dec:{date:'2026-12-22',note:'Итоги исследования и механика мотивации. Риск: готовность аналитики'},jan:{note:'Запуск механики мотивации после исследования'}},
+ {dir:'B2C',team:'HBC B2C Growth',name:'ML-пилот',keys:['GOAL-714','GOAL-722'],prio:'',jan:{date:'2027-01-19',note:'Перенесён для перенастройки. Соответствие ключу Jira осталось открытым'}},
+];
+const HBC_BACKLOG=[
+ {team:'HBC B2B MarTech',name:'Внешние верификаторы и сторонние пиксель-аудиты',key:'GOAL-600',note:'Перевести в бэклог из-за отсутствия ресурса и согласований. В Jira: SCALING & DEV'},
+ {team:'HBC B2B MarTech',name:'Фонд реновации',key:'GOAL-667',note:'Вероятная отмена, заказчик не вернулся. В Jira: BACKLOG'},
+];
+const HBC_STAGES=['id','g0','g1','g2','rr'];
+let planDir='all', planMon='all', planTeam='all', planHid={}, planVal={}, planOpts={}, planEdit=null;
+const DESIGN_ST=['Не нужен','Ресерч','Концепт','Реворк','Финал'];
+const PLAN_COLS={prio:['P0','P1','P2','P3'], stat:['IDEATION','GATE 0','GATE 1','GATE 2','RESEARCH','MVP','SCALING & DEV','RESULT ESTIMATION','DONE','TO DO','BACKLOG','CANCELLED'], ds:DESIGN_ST, ft:['Да','Нет']};
+try{
+  planHid=JSON.parse(localStorage.getItem('loadplanner.hbchid')||'{}')||{};
+  planVal=JSON.parse(localStorage.getItem('loadplanner.hbcval')||'{}')||{};
+  planOpts=JSON.parse(localStorage.getItem('loadplanner.hbcopts')||'{}')||{};
+  const oldFT=JSON.parse(localStorage.getItem('loadplanner.hbcft')||'{}')||{}, oldDS=JSON.parse(localStorage.getItem('loadplanner.hbcds')||'{}')||{};   // перенос прежних отметок
+  Object.keys(oldFT).forEach(k=>{ planVal[k]=planVal[k]||{}; if(!('ft' in planVal[k])) planVal[k].ft=oldFT[k]?'Да':''; });
+  Object.keys(oldDS).forEach(k=>{ planVal[k]=planVal[k]||{}; if(!('ds' in planVal[k])) planVal[k].ds=oldDS[k]; });
+}catch(e){}
+let planCustom=[], planFocus=null, planEditC=null;
+try{ planCustom=JSON.parse(localStorage.getItem('loadplanner.hbccustom')||'[]')||[]; }catch(e){}
+planCustom.forEach(c=>HBC_PLAN.push(c));
+const planKey=x=>x.id||x.keys.join('+');
+const HBC_TEAMDIR={}; HBC_PLAN.forEach(x=>{ if(!(x.team in HBC_TEAMDIR)) HBC_TEAMDIR[x.team]=x.dir; });
+let planLayout={order:[],team:{}};
+try{ planLayout=JSON.parse(localStorage.getItem('loadplanner.hbclayout')||'null')||planLayout; }catch(e){}
+HBC_PLAN.forEach(x=>{ const t=planLayout.team[planKey(x)]; if(t&&HBC_TEAMDIR[t]){ x.team=t; x.dir=HBC_TEAMDIR[t]; } });
+if(planLayout.order.length){
+  const idx=k=>{ const i=planLayout.order.indexOf(k); return i<0?1e9:i; };
+  const sorted=HBC_PLAN.map((x,i)=>({x,i})).sort((a,b)=>(idx(planKey(a.x))-idx(planKey(b.x)))||(a.i-b.i)).map(o=>o.x);
+  HBC_PLAN.splice(0,HBC_PLAN.length,...sorted);
+}
+const dmIso=x=>x?x.slice(8,10)+'.'+x.slice(5,7):'';
+const planSave=()=>{ try{ planLayout={order:HBC_PLAN.map(planKey),team:Object.fromEntries(HBC_PLAN.map(x=>[planKey(x),x.team]))}; localStorage.setItem('loadplanner.hbclayout',JSON.stringify(planLayout)); localStorage.setItem('loadplanner.hbcval',JSON.stringify(planVal)); localStorage.setItem('loadplanner.hbcopts',JSON.stringify(planOpts)); localStorage.setItem('loadplanner.hbchid',JSON.stringify(planHid)); localStorage.setItem('loadplanner.hbccustom',JSON.stringify(planCustom)); }catch(e){} };
+const planOptsOf=c=>[...PLAN_COLS[c],...(planOpts[c]||[]).filter(v=>!PLAN_COLS[c].includes(v))];
+function planGet(x,c){
+  const v=planVal[planKey(x)]; if(v&&c in v) return v[c];
+  return c==='prio'?(x.prio||''):c==='stat'?(x.jira||''):c==='ft'?(x.ft?'Да':''):c==='date'?((x.dec&&x.dec.date)||(x.jan&&x.jan.date)||''):'';
+}
+function planSet(k,c,val){ planVal[k]=planVal[k]||{}; planVal[k][c]=val; planSave(); }
+function planSel(x,c){
+  const k=planKey(x), v=planGet(x,c);
+  if(planEdit&&planEdit.key===k&&planEdit.col===c) return `<input class="pnew" data-pnew="${c}" data-k="${esc(k)}" placeholder="Новый пункт, Enter">`;
+  const o=planOptsOf(c);
+  return `<select data-pc="${c}" data-k="${esc(k)}" class="${v?'':'ph'}"><option value="">—</option>${o.map(t=>`<option${t===v?' selected':''}>${esc(t)}</option>`).join('')}${v&&!o.includes(v)?`<option selected>${esc(v)}</option>`:''}<option value="__new">+ Добавить пункт…</option></select>`;
+}
+function renderPlan(){
+  const el=$('#planView'); if(!el) return;
+  const mon=x=>planMon==='all'||(planMon==='12'&&x.dec)||(planMon==='01'&&x.jan);
+  const rows=HBC_PLAN.filter(x=>(planDir==='all'||x.dir===planDir)&&mon(x)&&(planTeam==='all'||x.team===planTeam)&&!planHid[planKey(x)]);
+  const dec=HBC_PLAN.filter(x=>x.dec), jan=HBC_PLAN.filter(x=>x.jan);
+  const withGate=m=>HBC_PLAN.filter(x=>x[m]&&x[m].date).length;
+  const cnt=t=>HBC_PLAN.filter(x=>x.dec&&x.dec.type===t).length;
+  const kpi=(v,l)=>`<div class="pk"><b>${v}</b><span>${l}</span></div>`;
+  // календарь гейтов
+  const ev=[]; HBC_PLAN.forEach(x=>['dec','jan'].forEach(m=>{ const g=x[m]; if(g&&g.date&&(planDir==='all'||x.dir===planDir)) ev.push({d:g.date,x,g}); }));
+  const dates=[...new Set(ev.map(e=>e.d))].sort();
+  const cal=dates.map(d=>`<div class="pcol"><h4>${+d.slice(8)} ${['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][+d.slice(5,7)-1]}</h4>${ev.filter(e=>e.d===d).map(e=>`<div class="pev" style="--gc:${e.g.type?GATE_COL[e.g.type]:'#8a8a93'}"><i></i><span>${esc(e.x.name)}</span><small>${e.g.type?GATE_NAME[e.g.type]+' · ':''}${esc(e.x.team.replace('HBC ',''))}</small></div>`).join('')}</div>`).join('');
+  // таблица по направлениям и командам
+  let body='';
+  ['B2B','B2C'].forEach(dir=>{
+    const ds=rows.filter(x=>x.dir===dir), all=HBC_PLAN.filter(x=>x.dir===dir&&(planTeam==='all'||x.team===planTeam)); if(!all.length) return;
+    body+=`<tr class="pdir"><td colspan="9">HBC ${dir}</td></tr>`;
+    [...new Set(all.map(x=>x.team))].forEach(team=>{
+      const nh=all.filter(x=>x.team===team&&planHid[planKey(x)]).length;
+      body+=`<tr class="pteam" data-tk="${esc(team)}"><td colspan="9"><span class="ptn">${esc(team)} <span class="chip">${ds.filter(x=>x.team===team).length}</span></span><button type="button" class="pun padd" data-addteam="${esc(team)}">+ Инициатива</button>${nh?`<button type="button" class="pun" data-unteam="${esc(team)}">Показать скрытые · ${nh}</button>`:''}</td></tr>`;
+      ds.filter(x=>x.team===team).forEach(x=>{
+        const editing=x.custom&&(planEditC===x.id||!x.name);
+        body+=editing
+          ?`<tr class="crow" data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1 ced"><input class="pin" data-cf="key" data-k="${esc(x.id)}" value="${esc(x.keys[0]||'')}" placeholder="№ цели"></td>
+          <td class="ced"><input class="pin" data-cf="name" data-k="${esc(x.id)}" value="${esc(x.name)}" placeholder="Название инициативы"></td>`
+          :x.custom
+          ?`<tr class="crow done" data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1 cedit" data-cedit="${esc(x.id)}" data-f="key" title="Нажмите, чтобы изменить">${esc(x.keys[0]||'')}</td>
+          <td class="cedit" data-cedit="${esc(x.id)}" data-f="name" title="Нажмите, чтобы изменить">${esc(x.name)}</td>`
+          :`<tr data-rk="${esc(planKey(x))}"><td class="gripc"><span class="grip" draggable="true" data-drag="${esc(planKey(x))}" title="Перетащить">⋮⋮</span></td><td class="pk1">${x.keys.map(c=>`<a href="https://jira.cian.tech/browse/${c}" target="_blank" rel="noopener">${c}</a>`).join(', ')}</td>
+          <td>${esc(x.name)}</td>`;
+        body+=`<td class="dsc">${planSel(x,'prio')}</td><td class="dsc">${planSel(x,'stat')}</td><td class="dsc">${planSel(x,'ds')}</td>
+          <td class="dsc"><input type="date" data-pd="${esc(planKey(x))}" value="${planGet(x,'date')}"></td><td class="dsc">${planSel(x,'ft')}</td>
+          <td class="eyec">${x.custom?`<button type="button" class="eye" data-delc="${esc(x.id)}" title="Удалить инициативу">×</button>`:''}<button type="button" class="eye" data-hid="${esc(planKey(x))}" title="Скрыть инициативу"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S4 3.5 8 3.5c1 0 1.9.3 2.7.7M14.5 8S12 12.5 8 12.5c-1 0-1.9-.3-2.7-.7"/><path d="M2 2l12 12"/></svg></button></td></tr>`;
+      });
+    });
+  });
+  const seg=(id,cur,items)=>`<div class="vsw">${items.map(([v,l])=>`<button class="${cur===v?'on':''}" data-pf="${id}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const teams=[...new Set(HBC_PLAN.map(x=>x.team))];
+  const vis=x=>!planHid[planKey(x)], nHid=HBC_PLAN.filter(x=>!vis(x)).length;
+  const quick=`<div class="pquick"><button class="${planTeam==='all'?'on':''}" data-pf="team" data-v="all">Все команды <span>${HBC_PLAN.filter(vis).length}</span></button>${teams.map(t=>`<button class="${planTeam===t?'on':''}" data-pf="team" data-v="${esc(t)}">${esc(t.replace('HBC ',''))} <span>${HBC_PLAN.filter(x=>x.team===t&&vis(x)).length}</span></button>`).join('')}</div>`;
+  el.innerHTML=`<h3 class="psub">Инициативы по направлениям и командам</h3>${quick}
+    <div class="tw"><table class="art hbc"><thead><tr><th class="gripc"></th><th>№ цели</th><th>Название цели</th><th>Приоритет</th><th>Статус</th><th>Дизайн статус</th><th>Gate date</th><th>Fast track</th><th></th></tr></thead><tbody>${body||'<tr><td colspan="9" class="muted">Нет инициатив по выбранному фильтру</td></tr>'}</tbody></table></div>
+    <h3 class="psub">Решения по бэклогу MarTech</h3>
+    <div class="pback">${HBC_BACKLOG.map(b=>`<div class="pb"><b>${esc(b.name)}</b> <a href="https://jira.cian.tech/browse/${b.key}" target="_blank" rel="noopener">${b.key}</a><small>${esc(b.note)}</small></div>`).join('')}</div>`;
+  { const ni=el.querySelector('.pnew'); if(ni) ni.focus(); if(planFocus){ const f=el.querySelector(`input[data-cf=${planFocus.f}][data-k="${planFocus.id}"]`); if(f) f.focus(); planFocus=null; } }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-pf]'); if(!b||view!=='plan') return; if(b.dataset.pf==='dir') planDir=b.dataset.v; else if(b.dataset.pf==='team') planTeam=b.dataset.v; else planMon=b.dataset.v; renderPlan(); });
+document.addEventListener('click',e=>{
+  if(view!=='plan') return;
+  const a=e.target.closest('button[data-addteam]');
+  if(a){ const team=a.dataset.addteam, ex=HBC_PLAN.find(x=>x.team===team); const it={id:'c'+Date.now().toString(36),custom:true,dir:ex?ex.dir:'B2B',team,name:'',keys:[''],prio:''}; HBC_PLAN.push(it); planCustom.push(it); planSave(); planFocus={id:it.id,f:'name'}; renderPlan(); return; }
+  const ce=e.target.closest('td[data-cedit]');
+  if(ce){ planEditC=ce.dataset.cedit; planFocus={id:planEditC,f:ce.dataset.f}; renderPlan(); return; }
+  const d=e.target.closest('button[data-delc]');
+  if(d){ const id=d.dataset.delc; HBC_PLAN.splice(HBC_PLAN.findIndex(x=>x.id===id),1); planCustom=planCustom.filter(x=>x.id!==id); delete planVal[id]; delete planHid[id]; planSave(); renderPlan(); }
+});
+let planDrag=null;
+const planClr=()=>document.querySelectorAll('#planView .dropb,#planView .dropa,#planView .dropt').forEach(r=>r.classList.remove('dropb','dropa','dropt'));
+document.addEventListener('dragstart',e=>{ const g=e.target.closest&&e.target.closest('.grip'); if(!g||view!=='plan') return; planDrag=g.dataset.drag; const tr=g.closest('tr'); tr.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',planDrag); e.dataTransfer.setDragImage(tr,20,16); }catch(err){} });
+document.addEventListener('dragend',()=>{ planDrag=null; planClr(); document.querySelectorAll('#planView tr.dragging').forEach(r=>r.classList.remove('dragging')); });
+document.addEventListener('dragover',e=>{
+  if(!planDrag||view!=='plan') return; const row=e.target.closest('tr[data-rk],tr[data-tk]'); if(!row) return;
+  e.preventDefault(); planClr();
+  if(row.dataset.tk){ row.classList.add('dropt'); return; }
+  const r=row.getBoundingClientRect(); row.classList.add(e.clientY<r.top+r.height/2?'dropb':'dropa');
+});
+document.addEventListener('drop',e=>{
+  if(!planDrag||view!=='plan') return; const row=e.target.closest('tr[data-rk],tr[data-tk]'); if(!row) return; e.preventDefault();
+  const item=HBC_PLAN.find(x=>planKey(x)===planDrag); if(!item) return;
+  let team, before=null, after=null;
+  if(row.dataset.tk){ team=row.dataset.tk; before=HBC_PLAN.find(x=>x.team===team&&x!==item); }
+  else { const t=HBC_PLAN.find(x=>planKey(x)===row.dataset.rk); if(!t||t===item){ planClr(); return; } team=t.team; const r=row.getBoundingClientRect(); if(e.clientY<r.top+r.height/2) before=t; else after=t; }
+  HBC_PLAN.splice(HBC_PLAN.indexOf(item),1);
+  item.team=team; item.dir=HBC_TEAMDIR[team]||item.dir;
+  if(before) HBC_PLAN.splice(HBC_PLAN.indexOf(before),0,item);
+  else if(after) HBC_PLAN.splice(HBC_PLAN.indexOf(after)+1,0,item);
+  else { const last=HBC_PLAN.map(x=>x.team).lastIndexOf(team); HBC_PLAN.splice(last+1,0,item); }
+  planDrag=null; planSave(); renderPlan();
+});
+document.addEventListener('focusout',e=>{
+  const i=e.target.closest&&e.target.closest('input.pin'); if(!i||view!=='plan') return; const row=i.closest('tr'), id=i.dataset.k;
+  if(e.relatedTarget&&e.relatedTarget.matches&&e.relatedTarget.matches('input.pin')&&e.relatedTarget.closest('tr')===row) return;
+  setTimeout(()=>{ if(planEditC===id){ planEditC=null; renderPlan(); } else if(planEditC===null){ const it=HBC_PLAN.find(x=>x.id===id); if(it&&it.name&&view==='plan') renderPlan(); } },0);
+});
+document.addEventListener('keydown',e=>{
+  const i=e.target.closest&&e.target.closest('input.pin'); if(!i||view!=='plan') return;
+  if(e.key==='Enter'||e.key==='Escape'){
+    e.preventDefault(); const it=HBC_PLAN.find(x=>x.id===i.dataset.k), row=i.closest('tr');
+    if(it&&e.key==='Enter'){ it.name=row.querySelector('input[data-cf=name]').value.trim(); it.keys=[row.querySelector('input[data-cf=key]').value.trim()]; planSave(); }
+    planEditC=null; renderPlan();
+  }
+});
+document.addEventListener('change',e=>{ const i=e.target.closest('input[data-cf]'); if(!i||view!=='plan') return; const it=HBC_PLAN.find(x=>x.id===i.dataset.k); if(!it) return; if(i.dataset.cf==='name') it.name=i.value.trim(); else it.keys=[i.value.trim()]; planSave(); });
+document.addEventListener('click',e=>{ const h=e.target.closest('button[data-hid],button[data-unteam]'); if(h&&view==='plan'){ if(h.dataset.unteam) HBC_PLAN.filter(x=>x.team===h.dataset.unteam).forEach(x=>{ delete planHid[planKey(x)]; }); else planHid[h.dataset.hid]=true; planSave(); renderPlan(); } });
+document.addEventListener('change',e=>{
+  const c=e.target.closest('select[data-pc]');
+  if(c){ if(c.value==='__new'){ planEdit={key:c.dataset.k,col:c.dataset.pc}; renderPlan(); } else { planSet(c.dataset.k,c.dataset.pc,c.value); c.classList.toggle('ph',!c.value); if(c.dataset.pc==='stat'){ const x=HBC_PLAN.find(y=>planKey(y)===c.dataset.k); if(x) planPush(x); } } return; }
+  const d=e.target.closest('input[data-pd]'); if(d){ planSet(d.dataset.pd,'date',d.value); const x=HBC_PLAN.find(y=>planKey(y)===d.dataset.pd); if(x) planPush(x); }
+});
+function planCommit(inp){
+  if(!planEdit) return; const v=inp.value.trim(), c=planEdit.col, k=planEdit.key; planEdit=null;
+  if(v){ if(!planOptsOf(c).includes(v)){ (planOpts[c]=planOpts[c]||[]).push(v); } planSet(k,c,v); }
+  renderPlan();
+}
+document.addEventListener('keydown',e=>{ const i=e.target.closest&&e.target.closest('input.pnew'); if(!i) return; if(e.key==='Enter'){ e.preventDefault(); planCommit(i); } else if(e.key==='Escape'){ planEdit=null; renderPlan(); } });
+document.addEventListener('focusout',e=>{ const i=e.target.closest&&e.target.closest('input.pnew'); if(i&&planEdit) planCommit(i); });
+
 // --- интерфейс аналитики ---
 function applyView(){
-  const an=view==='analytics', cp=view==='capacity';
-  $('#hero').style.display=an?'none':'';
+  const an=view==='analytics', cp=view==='capacity', pl=view==='plan';
+  $('#hero').style.display=(an||pl)?'none':'';
+  $('#tabs').style.display=pl?'none':'';
   $('#secCap').style.display=cp?'':'none';
   document.querySelector('section.tl').style.display=view==='roadmap'?'':'none';
   $('#analytics').style.display=an?'':'none';
+  $('#planView').style.display=pl?'':'none';
 }
 function stLabel(m){ return m.status==='active'?`В работе с ${dmyTs(m.startedAt)}`:m.status==='final'?`Завершён ${dmyTs(m.finalizedAt)}`:'План не зафиксирован'; }
 const TAGCLS={add:'t-add',rm:'t-rm',cancel:'t-rm',move:'t-mv',hold:'t-hold',take:'t-add',stage:'t-add',other:'t-ot'};
